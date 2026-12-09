@@ -56,7 +56,7 @@ npm run preview
 |---|---|
 | The dates (already set to `2017-11-01`) | `FIRST_MET_DATE`, `LOVE_START_DATE` |
 | Her name, your name, her birthday | `people` (all empty on purpose: the site reads well without them and uses them once you add them) |
-| Coco & Daisy's names, the secret note | `characters` |
+| Coco & Daisy's names, what he says at the hug, the secret note | `characters` |
 | Opening and hero text | `opening`, `hero` |
 | Real milestones for the timeline | `story.milestones` (anniversaries are added automatically) |
 | Photo captions, alt text, tilt | `gallery` |
@@ -127,7 +127,7 @@ $env:BASE_PATH="/cosytales/"; npm run build
 ## 7. How it's built
 
 - Vite + React 19 + TypeScript, plain CSS with custom properties. All colours, fonts and spacing are tokens in `src/styles/tokens.css`. The design system is written up in `DESIGN.md`.
-- **Coco & Daisy** (`src/components/characters/`): original SVG characters. The stage reads real page-scroll progress (GSAP ScrollTrigger keeps it in sync as content grows) and writes positions and the rope's curve straight to the DOM every frame, so React never re-renders while she scrolls. The rope tightens while she scrolls and goes slack when she stops. Reeled-in rope piles up by Coco's feet. The hug and kiss trigger only at the real bottom of the page.
+- **Coco & Daisy** (`src/components/characters/`): original SVG characters styled after the couple (his glasses, stubble, watch, red thread and bouquet of roses; her wavy hair, jhumkas and embroidered kurta). Their colours are the `--coco-*` and `--daisy-*` tokens. The stage reads real page-scroll progress (GSAP ScrollTrigger keeps it in sync as content grows) and writes positions and the rope's curve straight to the DOM every frame, so React never re-renders while she scrolls. The rope tightens while she scrolls and goes slack when she stops. Reeled-in rope piles up by Coco's feet. The hug and kiss trigger only at the real bottom of the page.
 - **The heart** (`src/components/sections/LanguageHeart.tsx`): one `<canvas>`. Phrases are laid out row by row inside the parametric heart *x = 16 sin³t, y = 13 cos t − 5 cos 2t − 2 cos 3t − cos 4t*, measured so they never overlap, with a fixed seed so the layout is the same every time. Non-Latin scripts load from Google Fonts, subset to just the characters used. Screen readers get the full list of phrases with `lang` attributes.
 - **3D:** I left out Three.js on purpose. It would add hundreds of KB to show a gift box that CSS transforms already render. The envelopes, letter fold and gift lid use CSS 3D, which costs nothing and works without WebGL.
 - **Accessibility:** keyboard access everywhere (the falling hearts are real buttons), focus is trapped in dialogs and returned on close, Esc closes, tabs use arrow keys, AA contrast, and `prefers-reduced-motion` is respected. With reduced motion, the heart appears complete, nothing bobs, and the characters still follow scroll.

@@ -25,7 +25,7 @@ Single source of truth for this project's visual system. Read before any UI chan
 | `--rose-ink` | #A85A6D | primary action, links, focus ring (AA on cream) |
 | `--cocoa` | #4A302D | primary text |
 | `--cocoa-muted` | #6E524E | secondary text (AA on cream) |
-| `--sage` | #A9B7A0 | Coco's scarf, leaves |
+| `--sage` | #A9B7A0 | Coco's party hat, leaves |
 | `--gold` | #D8B77A | tape, sparkles, stars |
 | `--night` | #321E2B | heart scene, finale |
 | `--night-ink` | #F6E9E4 | text on night |

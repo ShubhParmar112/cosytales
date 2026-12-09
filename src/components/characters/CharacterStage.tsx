@@ -65,7 +65,7 @@ const hits = (boxes: Box[], l: number, r: number, t: number, b: number) =>
  *
  * Everything per-frame is written straight to the DOM (transforms, a path `d`),
  * so React never re-renders while she scrolls. Both stay on screen the whole way; when
- * words or buttons pass behind them, the page blurs softly at their feet.
+ * words or buttons pass behind one of them, a soft patch blurs just that spot.
  */
 export function CharacterStage({ active }: { active: boolean }) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -83,23 +83,31 @@ export function CharacterStage({ active }: { active: boolean }) {
   const [bubble, setBubble] = useState(false);
   const [hop, setHop] = useState(false);
   const [found, setFound] = useState(false);
-  const [hint, setHint] = useState(false);
+  const [says, setSays] = useState<'love' | 'hint' | null>(null);
 
   useEffect(() => subscribeStage((s) => setMode(s.mode)), []);
 
-  // a moment after they meet, Shubh whispers that there is a note to find
+  // when they hug he says his line; a little later he whispers about the hidden note, then says it again
   useEffect(() => {
-    if (found || !characters.secretHint) return;
-    let id = 0;
-    const off = subscribeStage((s) => {
-      window.clearTimeout(id);
-      if (s.met) id = window.setTimeout(() => setHint(true), 4200);
-      else setHint(false);
+    const ids: number[] = [];
+    const clear = () => ids.splice(0).forEach((id) => window.clearTimeout(id));
+    const off = subscribeStage((st) => {
+      clear();
+      if (!st.met) {
+        setSays(null);
+        return;
+      }
+      const say = (line: 'love' | 'hint', after: number) => ids.push(window.setTimeout(() => setSays(line), after));
+      const start = prefersReducedMotion() ? 0 : 1300;
+      say('love', start);
+      if (!found && characters.secretHint) {
+        say('hint', start + 3000);
+        say('love', start + 6000);
+      }
     });
     return () => {
       off();
-      window.clearTimeout(id);
-      setHint(false);
+      clear();
     };
   }, [found]);
 
@@ -168,28 +176,33 @@ export function CharacterStage({ active }: { active: boolean }) {
     let walkingClass = false;
     const t0 = performance.now();
 
-    // She never leaves the page: when words pass behind the pair, the page goes soft
-    // at their feet instead. Only at the cake do they step off, for the cake's own pair.
+    // She never leaves the page: when words pass behind the pair, only the
+    // patch right behind that character goes soft. Only at the cake do they step off, for the cake's own pair.
     let away = 0;
     let wantsAway = false;
-    let soft = false;
-    let clearSince = 0;
+    const soft = [
+      { el: coco, on: false, clearSince: 0 },
+      { el: daisy, on: false, clearSince: 0 },
+    ];
     let lastLook = 0;
 
     const friendEl = main.querySelector('.cake__friend');
     const look = (now: number, cocoX: number, daisyX: number) => {
       const friend = friendEl?.getBoundingClientRect();
       wantsAway = !met && !!friend && friend.top < vh - 24 && friend.bottom > 60;
-      const blocked =
-        !met && !wantsAway && hits(contentInStrip(main, vh - S - 8, vh), cocoX - 8, daisyX + W + 8, vh - S - 4, vh);
-      if (blocked) clearSince = 0;
-      else if (soft && !clearSince) clearSince = now;
-      // wait a beat before clearing, so it doesn't flicker between two paragraphs
-      const next = blocked || (soft && !met && !wantsAway && now - clearSince < 420);
-      if (next !== soft) {
-        soft = next;
-        setClass(stage, 'is-soft', soft);
-      }
+      const boxes = met || wantsAway ? [] : contentInStrip(main, vh - S - 8, vh);
+      soft.forEach((s, i) => {
+        const x = i ? daisyX : cocoX;
+        const blocked = hits(boxes, x + W * 0.05, x + W * 0.95, vh - S - 4, vh);
+        if (blocked) s.clearSince = 0;
+        else if (s.on && !s.clearSince) s.clearSince = now;
+        // wait a beat before clearing, so it doesn't flicker between two paragraphs
+        const next = blocked || (s.on && !met && !wantsAway && now - s.clearSince < 420);
+        if (next !== s.on) {
+          s.on = next;
+          setClass(s.el, 'is-soft', next);
+        }
+      });
     };
 
     const setClass = (el: Element, cls: string, on: boolean) => el.classList.toggle(cls, on);
@@ -280,15 +293,16 @@ export function CharacterStage({ active }: { active: boolean }) {
       const coilR = (3 + shown * 15) * k;
       const coilT = `translate(${(cocoX + W * 0.86).toFixed(1)} ${(ground - 3 * k + awayY).toFixed(1)})`;
       if (changed('coil', coilT)) coil.setAttribute('transform', coilT);
-      const coilO = clamp(1 - meetT * 2.2).toFixed(2);
+      // only once there is enough rope to read as rope
+      const coilO = (clamp(1 - meetT * 2.2) * clamp((shown - 0.25) / 0.12)).toFixed(2);
       if (changed('coilO', coilO)) coil.style.opacity = coilO;
       const rings = coil.children;
       const newCoil = changed('rings', `${coilR.toFixed(1)} ${k.toFixed(3)}`);
       for (let i = 0; newCoil && i < rings.length; i++) {
-        const r = coilR * (1 - i * 0.28);
+        const r = coilR * (1 - i * 0.07);
         rings[i].setAttribute('rx', Math.max(0.5, r).toFixed(1));
         rings[i].setAttribute('ry', Math.max(0.3, r * 0.34).toFixed(1));
-        rings[i].setAttribute('cy', (-i * 2.6 * k).toFixed(1));
+        rings[i].setAttribute('cy', (-i * 2.3 * k).toFixed(1));
       }
 
       const meetX = `translate3d(${(cocoX + (gap + W) / 2).toFixed(1)}px, 0, 0)`;
@@ -363,6 +377,8 @@ export function CharacterStage({ active }: { active: boolean }) {
     return () => window.clearTimeout(id);
   }, [bubble]);
 
+  const line = says === 'love' ? characters.hugLine : says === 'hint' ? characters.secretHint : '';
+
   return (
     <div
       ref={stageRef}
@@ -370,7 +386,6 @@ export function CharacterStage({ active }: { active: boolean }) {
       aria-label={`${characters.him.name} and ${characters.her.name}`}
       role="group"
     >
-      <div className="stage__ground" aria-hidden="true" />
       <svg className="stage__rope" aria-hidden="true">
         <g ref={coilRef} className="stage__coil">
           <ellipse cx="0" cy="0" rx="3" ry="1" />
@@ -410,10 +425,12 @@ export function CharacterStage({ active }: { active: boolean }) {
       </div>
 
       <div ref={daisyRef} className="stage__char stage__char--daisy">
+        <div className="stage__ground" aria-hidden="true" />
         <Character who="daisy" />
       </div>
 
       <div ref={cocoRef} className="stage__char stage__char--coco">
+        <div className="stage__ground" aria-hidden="true" />
         <div className={`stage__hop ${hop ? 'is-hop-once' : ''}`}>
           <Character who="coco" />
         </div>
@@ -423,9 +440,9 @@ export function CharacterStage({ active }: { active: boolean }) {
           onClick={onCoco}
           aria-label={`Say hi to ${characters.him.name}`}
         />
-        {hint && !bubble && (
-          <p className="stage__bubble stage__bubble--hint hand" role="status">
-            {characters.secretHint}
+        {line && !bubble && (
+          <p key={says} className="stage__bubble stage__bubble--hint hand" role="status">
+            {line}
           </p>
         )}
         {bubble && (

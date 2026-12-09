@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
+import { characters } from '../../config/personalization';
 import { Character } from '../characters/Character';
 import { HeartBurst } from '../animations/HeartBurst';
 import { useDialog } from '../../hooks/useDialog';
@@ -36,13 +37,18 @@ export function HugOverlay({ onClose }: { onClose: () => void }) {
       <button type="button" className="hug__close" onClick={onClose} aria-label="Close the hug">
         <X aria-hidden="true" />
       </button>
-      <div className="hug__pair" aria-hidden="true">
+      <div className="hug__pair">
         <div className={`hug__char hug__char--coco ${pose}`}>
           <Character who="coco" />
         </div>
         <div className={`hug__char hug__char--daisy ${pose}`}>
           <Character who="daisy" />
         </div>
+        {step >= 3 && characters.hugLine && (
+          <p className="hug__says hand" role="status">
+            {characters.hugLine}
+          </p>
+        )}
         <div className="hug__hearts">{step >= 3 && <HeartBurst count={18} spread={260} loop seed={23} />}</div>
       </div>
       <p id="hug-title" className="hug__text">

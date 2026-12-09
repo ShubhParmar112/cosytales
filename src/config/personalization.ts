@@ -32,6 +32,8 @@ export const characters = {
   her: { name: 'Mannat' },
   /** Click Shubh this many times to reveal the hidden note. */
   secretClicks: 5,
+  /** What Shubh says in a little bubble when they hug. Leave "" for no bubble. */
+  hugLine: 'I Love You Baby❤️',
   /** Shubh whispers this once they have met, until she finds the note. Leave "" to keep it a true secret. */
   secretHint: 'Psst. Tap me five times.',
   secretMessage:
