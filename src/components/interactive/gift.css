@@ -1,0 +1,308 @@
+/* Hallmark · custom · stamp, critique and waivers live in src/styles/tokens.css */
+.gift {
+  background: linear-gradient(180deg, var(--cream) 0%, var(--blush) 100%);
+}
+
+.gift__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: 'head scene' 'copy scene';
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(32px, 6vw, 80px);
+  row-gap: var(--s-6);
+}
+
+.gift__head {
+  grid-area: head;
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+  align-self: end;
+}
+
+.gift__copy {
+  grid-area: copy;
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--s-5);
+}
+
+.gift__head h2 {
+  font-size: var(--t-h2);
+  text-wrap: balance;
+}
+
+.gift__intro {
+  color: var(--cocoa-muted);
+  font-size: 1.125rem;
+  max-width: 40ch;
+}
+
+.gift__reveal {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-4);
+  padding: var(--s-6);
+  border-radius: var(--r-panel);
+  background: var(--paper) var(--paper-fibre);
+  box-shadow: var(--shadow-soft);
+  animation: reveal-up 800ms var(--ease) both;
+}
+
+.gift__reveal h3 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--rose-ink);
+}
+
+.gift__reveal p {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.gift__scene {
+  grid-area: scene;
+  position: relative;
+  display: grid;
+  place-items: end center;
+  min-height: 440px;
+}
+
+.confetti {
+  position: absolute;
+  inset: -80px -40px 0;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.gift__box {
+  position: relative;
+  width: min(280px, 72vw);
+  aspect-ratio: 280 / 250;
+  margin-bottom: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.gift__box:disabled {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gift.is-closed .gift__box {
+    animation: gift-wiggle 3.6s var(--ease) infinite;
+  }
+}
+
+@keyframes gift-wiggle {
+  0%,
+  80%,
+  100% {
+    transform: rotate(0);
+  }
+  84% {
+    transform: rotate(-3deg);
+  }
+  88% {
+    transform: rotate(3deg);
+  }
+  92% {
+    transform: rotate(-2deg);
+  }
+}
+
+.gift__body {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 0;
+  height: 64%;
+  z-index: 2;
+  border-radius: 0 0 var(--r-paper) var(--r-paper);
+  background: var(--rose-ink);
+  box-shadow: var(--shadow-lift), inset 0 14px 18px -10px var(--black-a25);
+}
+
+.gift__lid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 62%;
+  height: 18%;
+  z-index: 3;
+  border-radius: var(--r-paper);
+  background: var(--rose);
+  box-shadow: 0 4px 8px var(--cocoa-a20);
+  transition: transform 700ms var(--ease), opacity 500ms var(--ease) 250ms;
+}
+
+.gift__ribbon-v {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 13%;
+  translate: -50% 0;
+  background: var(--gold);
+}
+
+.gift__label {
+  position: absolute;
+  left: 8%;
+  bottom: 10%;
+  max-width: 34%;
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-paper);
+  background: var(--paper);
+  color: var(--cocoa);
+  font-size: 1rem;
+  line-height: 1.05;
+  rotate: -6deg;
+}
+
+.gift__bow {
+  position: absolute;
+  left: 50%;
+  bottom: 76%;
+  z-index: 4;
+  width: 42%;
+  translate: -50% 0;
+  fill: var(--gold);
+  transition: transform 450ms var(--ease), opacity 400ms var(--ease);
+  transform-origin: 50% 70%;
+}
+
+.gift__bow-tail {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.gift__bouquet {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  z-index: 1;
+  width: 92%;
+  translate: -50% 0;
+  transition: transform 900ms var(--ease-spring) 250ms, opacity 400ms var(--ease) 250ms;
+}
+
+.js .gift:not(.is-open) .gift__bouquet {
+  transform: translateY(30%) scale(0.85);
+  opacity: 0;
+}
+
+.gift__tag {
+  position: absolute;
+  right: -16%;
+  bottom: 60%;
+  z-index: 5;
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-paper);
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+  color: var(--rose-ink);
+  font-size: 1.15rem;
+  white-space: nowrap;
+  rotate: 8deg;
+  transition: transform 600ms var(--ease-spring) 700ms, opacity 400ms var(--ease) 700ms;
+}
+
+.js .gift:not(.is-open) .gift__tag {
+  transform: translateY(12px);
+  opacity: 0;
+}
+
+.gift.is-untie .gift__bow,
+.gift.is-open .gift__bow {
+  transform: scale(0.2) rotate(40deg);
+  opacity: 0;
+}
+
+.gift.is-open .gift__lid {
+  transform: translate(-30%, -170%) rotate(-24deg);
+  opacity: 0;
+}
+
+.gift.is-open .gift__bouquet {
+  transform: translateY(-10%) scale(1);
+  opacity: 1;
+}
+
+.gift.is-open .gift__body .gift__ribbon-v {
+  opacity: 0.35;
+}
+
+.gift__hearts {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+}
+
+.bouquet {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bouquet__stem {
+  fill: none;
+  stroke: var(--sage-deep);
+  stroke-width: 2.4;
+}
+
+.bouquet__leaf {
+  fill: var(--sage);
+}
+
+.bouquet__petal {
+  fill: var(--paper);
+  stroke: var(--blush-deep);
+  stroke-width: 0.8;
+}
+
+.bouquet__heart {
+  fill: var(--gold);
+}
+
+.bouquet__wrap {
+  fill: var(--blush);
+  stroke: var(--rose);
+  stroke-width: 1.2;
+}
+
+.bouquet__wrap-shade {
+  fill: var(--blush-deep);
+  opacity: 0.6;
+}
+
+.bouquet__bow {
+  fill: var(--rose-ink);
+}
+
+@media (max-width: 860px) {
+  .gift__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'scene' 'copy';
+    grid-template-rows: auto;
+  }
+  .gift__scene {
+    min-height: 440px;
+  }
+  .gift__tag {
+    right: -4%;
+  }
+}

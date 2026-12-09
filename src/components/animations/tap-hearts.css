@@ -1,0 +1,39 @@
+/* Hallmark · custom · stamp, critique and waivers live in src/styles/tokens.css */
+.tap-hearts {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tap-heart {
+  position: absolute;
+  translate: -50% -50%;
+  animation: tap-heart 900ms var(--ease) forwards;
+}
+
+.tap-heart--rose {
+  fill: var(--rose);
+}
+.tap-heart--blush {
+  fill: var(--rose-ink);
+}
+.tap-heart--gold {
+  fill: var(--gold);
+}
+
+@keyframes tap-heart {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.2) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(calc(var(--tx) * 0.35), calc(var(--ty) * 0.35)) scale(1.1) rotate(calc(var(--r) * 0.4));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0.8) rotate(var(--r));
+  }
+}

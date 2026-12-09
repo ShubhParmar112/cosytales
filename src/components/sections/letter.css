@@ -1,0 +1,159 @@
+/* Hallmark · custom · stamp, critique and waivers live in src/styles/tokens.css */
+.letter {
+  background: var(--blush) var(--paper-fibre);
+}
+
+.letter__sealed {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-6);
+}
+
+.letter__envelope {
+  width: min(460px, 86vw);
+}
+
+.letter__peek {
+  display: grid;
+  gap: var(--s-3);
+  padding: 18% 14% 0;
+}
+
+.letter__peek span {
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--blush-deep);
+}
+
+.letter__peek span:nth-child(2) {
+  width: 80%;
+}
+
+.letter__peek span:nth-child(3) {
+  width: 60%;
+}
+
+.letter__paper {
+  position: relative;
+  max-width: 720px;
+  margin-inline: auto;
+  padding: clamp(32px, 7vw, 80px) clamp(24px, 7vw, 88px) clamp(32px, 6vw, 64px);
+  border-radius: var(--r-paper);
+  background: var(--paper) var(--paper-fibre);
+  box-shadow: var(--shadow-lift);
+  color: var(--cocoa);
+  outline: none;
+  transform-origin: 50% 0;
+}
+
+/* faint crease lines from being folded in three */
+.letter__paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent calc(33.3% - 1px),
+    var(--cocoa-a06) 33.3%,
+    transparent calc(33.3% + 2px),
+    transparent calc(66.6% - 1px),
+    var(--cocoa-a06) 66.6%,
+    transparent calc(66.6% + 2px)
+  );
+}
+
+.letter__greeting {
+  font-size: clamp(2rem, 4.6vw, 2.8rem);
+  color: var(--rose-ink);
+  margin-bottom: var(--s-5);
+}
+
+.letter__para {
+  font-size: 1.15rem;
+  line-height: 1.75;
+  max-width: var(--measure);
+}
+
+.letter__para + .letter__para {
+  margin-top: var(--s-4);
+}
+
+.letter__sign {
+  position: relative;
+  margin-top: var(--s-7);
+}
+
+.letter__signoff {
+  color: var(--cocoa-muted);
+}
+
+.letter__signature {
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  color: var(--cocoa);
+  line-height: 1.1;
+}
+
+.letter__signature span {
+  display: inline-block;
+}
+
+.letter__coco {
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  width: 64px;
+  height: auto;
+}
+
+.letter__replay {
+  margin-top: var(--s-7);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter__paper {
+    animation: letter-unfold 1100ms var(--ease) both;
+  }
+  .letter__para,
+  .letter__sign {
+    animation: letter-line 800ms var(--ease) both;
+  }
+  .letter__signature span {
+    animation: sign-write 1600ms var(--ease) both;
+    animation-delay: inherit;
+  }
+  .letter__sign .letter__signature span {
+    animation-delay: 2.2s;
+  }
+}
+
+@keyframes letter-unfold {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateX(70deg) scaleY(0.34) translateY(40px);
+  }
+  45% {
+    opacity: 1;
+    transform: perspective(1400px) rotateX(35deg) scaleY(0.66);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes letter-line {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes sign-write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}

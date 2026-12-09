@@ -1,0 +1,298 @@
+/* Hallmark · custom · stamp, critique and waivers live in src/styles/tokens.css */
+.cake {
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--blush) 0%, var(--blush-deep) 100%);
+}
+
+.cake__inner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.cake__head {
+  justify-items: center;
+}
+
+.cake__head p {
+  max-width: 46ch;
+}
+
+/* ── scene: him, the cake, her ───────────────────────────────────────── */
+.cake__scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  width: min(100%, 760px);
+}
+
+.cake__friend {
+  width: clamp(72px, 13vw, 120px);
+  margin-bottom: 2px;
+  transition: transform 500ms var(--ease-spring);
+}
+.cake__friend--him {
+  justify-self: end;
+}
+.cake__friend--her {
+  justify-self: start;
+}
+.cake__friend--her .char {
+  transform: scaleX(-1);
+}
+.cake__friend .char {
+  width: 100%;
+  height: auto;
+}
+
+/* cheering: arms up, little hops */
+.cake__friend.is-cheering .char__arm-front {
+  transform: rotate(-78deg) translate(-2px, -6px);
+}
+.cake__friend.is-cheering .char__arm-back {
+  transform: rotate(40deg);
+}
+.cake__friend.is-cheering .char__eyes-open {
+  opacity: 0;
+  animation: none;
+}
+.cake__friend.is-cheering .char__eyes-closed {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cake__friend.is-cheering .char__lean {
+    animation: char-hop 0.9s var(--ease) infinite;
+  }
+  .cake__friend--her.is-cheering .char__lean {
+    animation-delay: -0.45s;
+  }
+}
+
+.cake__stand {
+  position: relative;
+  width: clamp(220px, 46vw, 340px);
+  margin-inline: clamp(4px, 2vw, 24px);
+}
+
+.cake__body {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cake__glow {
+  position: absolute;
+  left: 50%;
+  top: -14%;
+  width: 120%;
+  aspect-ratio: 1.6;
+  translate: -50% -30%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--flame-glow), var(--flame-glow-0));
+  transition: opacity 900ms var(--ease);
+  pointer-events: none;
+}
+.cake.is-wished .cake__glow {
+  opacity: 0;
+}
+
+.cake__plate {
+  fill: var(--paper);
+  stroke: var(--cocoa-a12);
+}
+.cake__tier {
+  fill: var(--rose);
+}
+.cake__tier--top {
+  fill: var(--blush-deep);
+}
+.cake__icing {
+  fill: var(--paper);
+}
+.cake__ribbon {
+  stroke: var(--gold);
+  stroke-width: 5;
+  stroke-dasharray: 0.1 13;
+  stroke-linecap: round;
+}
+.cake__heart {
+  fill: var(--paper);
+}
+.cake__sprinkle--0 {
+  fill: var(--gold);
+}
+.cake__sprinkle--1 {
+  fill: var(--sage-deep);
+}
+.cake__sprinkle--2 {
+  fill: var(--rose-ink);
+}
+
+/* ── candles ─────────────────────────────────────────────────────────── */
+.cake__candles {
+  position: absolute;
+  left: 27%;
+  right: 27%;
+  bottom: calc(100% * 178 / 210);
+  display: flex;
+  justify-content: space-between;
+  z-index: 1;
+}
+
+.candle {
+  width: clamp(16px, 3.4vw, 22px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--r-paper);
+}
+.candle:disabled {
+  cursor: default;
+}
+.candle svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.candle:focus-visible {
+  outline: 2px solid var(--rose-ink);
+  outline-offset: 3px;
+}
+
+.candle__wax {
+  fill: var(--paper);
+}
+.candle:nth-child(even) .candle__wax {
+  fill: var(--gold-soft);
+}
+.candle__stripe {
+  stroke: var(--rose);
+  stroke-width: 2.2;
+}
+.candle__wick {
+  stroke: var(--cocoa);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.candle__flame-outer {
+  fill: var(--flame);
+}
+.candle__flame-inner {
+  fill: var(--flame-core);
+}
+.candle__flame {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  transition: transform 260ms var(--ease), opacity 260ms var(--ease);
+}
+.candle.is-out .candle__flame {
+  transform: scale(0.1, 0.4);
+  opacity: 0;
+}
+.candle__smoke path {
+  fill: none;
+  stroke: var(--cocoa-a25);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.candle__smoke {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .candle.is-lit .candle__flame {
+    animation: flame-flicker 1.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.27s);
+  }
+  .candle.is-out .candle__smoke {
+    animation: smoke-rise 1.6s var(--ease) both;
+  }
+  .candle.is-lit:hover .candle__flame {
+    animation-duration: 0.5s;
+  }
+}
+
+@keyframes flame-flicker {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(-2deg);
+  }
+  30% {
+    transform: scale(0.94, 1.08) rotate(2deg);
+  }
+  60% {
+    transform: scale(1.04, 0.95) rotate(-1deg);
+  }
+}
+
+@keyframes smoke-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+.cake__hearts {
+  position: absolute;
+  left: 50%;
+  top: 10%;
+}
+
+/* ── actions ─────────────────────────────────────────────────────────── */
+.cake__actions {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-4);
+  align-content: start;
+  margin-top: var(--s-8);
+  min-height: 112px;
+}
+
+.cake__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+}
+
+.cake__buttons .btn svg,
+.cake__actions .btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cake__hint {
+  color: var(--cocoa-muted);
+}
+
+.cake__wished {
+  max-width: 30ch;
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  line-height: 1.25;
+  color: var(--rose-ink-deep);
+  animation: reveal-up 800ms var(--ease) both;
+}
+
+@media (max-width: 640px) {
+  .cake__scene {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .cake__stand {
+    width: min(62vw, 240px);
+    margin-inline: 0;
+  }
+  .cake__friend {
+    width: 64px;
+  }
+}

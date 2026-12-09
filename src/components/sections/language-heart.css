@@ -1,0 +1,62 @@
+/* Hallmark · custom · stamp, critique and waivers live in src/styles/tokens.css */
+.heart-scene {
+  background: radial-gradient(120% 70% at 50% 45%, var(--night) 0%, var(--night-deep) 100%);
+  color: var(--night-ink);
+}
+
+.heart-scene__inner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--s-5);
+}
+
+.heart-scene__title {
+  font-size: var(--t-h2);
+  color: var(--night-ink);
+}
+
+.heart-scene__canvas-wrap {
+  width: 100%;
+}
+
+.heart-scene__canvas {
+  width: 100%;
+  height: min(78svh, 720px);
+  min-height: 360px;
+}
+
+.heart-scene__message {
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.6vw, 2.8rem);
+  line-height: 1.15;
+  color: var(--night-ink);
+}
+
+.heart-scene__replay {
+  margin-top: var(--s-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .heart-scene__message,
+  .js .heart-scene__replay {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 1200ms var(--ease), transform 1200ms var(--ease);
+  }
+  .js .heart-scene__replay {
+    transition-delay: 600ms;
+  }
+  .js .heart-scene__message.is-shown,
+  .js .heart-scene__replay.is-shown {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .heart-scene__canvas {
+    height: min(62svh, 460px);
+  }
+}

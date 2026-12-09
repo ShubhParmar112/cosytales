@@ -1,0 +1,50 @@
+/* Hallmark · custom · stamp, critique and waivers live in src/styles/tokens.css */
+.burst {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.burst > svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  translate: -50% -50%;
+  animation: burst-float 2.6s var(--ease) forwards;
+}
+
+.burst--still > svg {
+  opacity: 1;
+  animation: none;
+  translate: -50% -140%;
+}
+
+.burst__heart--rose {
+  fill: var(--rose);
+}
+
+.burst__heart--blush {
+  fill: var(--blush-deep);
+}
+
+.burst__spark {
+  fill: var(--gold);
+}
+
+@keyframes burst-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot));
+  }
+}

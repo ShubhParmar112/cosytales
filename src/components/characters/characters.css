@@ -1,0 +1,283 @@
+/* Hallmark · custom · stamp, critique and waivers live in src/styles/tokens.css */
+.char {
+  overflow: visible;
+}
+
+.char__shadow {
+  fill: var(--night-a16);
+}
+
+.char__skin,
+.char__head {
+  fill: var(--skin);
+}
+.char__head {
+  stroke: var(--skin-shade);
+  stroke-width: 0.8;
+}
+.char__leg {
+  fill: var(--skin-shade);
+}
+.char__foot {
+  fill: var(--shoe);
+}
+.char__hair {
+  fill: var(--hair);
+}
+.char__hair-shine {
+  fill: none;
+  stroke: var(--hair-shine);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+/* Coco: cream hoodie */
+.char__cloth {
+  fill: var(--coco-hoodie);
+  stroke: var(--coco-hoodie-shade);
+  stroke-width: 1;
+}
+.char__cloth-shade {
+  fill: var(--coco-hoodie-shade);
+}
+.char__collar {
+  fill: none;
+  stroke: var(--coco-hoodie-shade);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.char__string {
+  fill: none;
+  stroke: var(--cocoa-soft);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+.char__string-tip {
+  fill: var(--cocoa-soft);
+}
+
+/* Daisy: butter-yellow sweater */
+.char--daisy .char__cloth {
+  fill: var(--daisy-sweater);
+  stroke: var(--daisy-sweater-shade);
+}
+.char--daisy .char__cloth-shade {
+  fill: var(--daisy-sweater-shade);
+}
+.char--daisy .char__collar,
+.char__rib {
+  fill: none;
+  stroke: var(--daisy-sweater-shade);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.char__hat-cone {
+  fill: var(--sage-deep);
+}
+.char--daisy .char__hat-cone {
+  fill: var(--rose);
+}
+.char__hat-stripe {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 4.6;
+}
+.char__hat-band {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.char__hat-pom {
+  fill: var(--gold);
+}
+
+.char__petal {
+  fill: var(--petal);
+  stroke: var(--daisy-sweater-shade);
+  stroke-width: 0.6;
+}
+.char__flower-heart {
+  fill: var(--petal-heart);
+}
+.char__eye {
+  fill: var(--hair);
+}
+.char__glint {
+  fill: var(--white);
+}
+.char__lash,
+.char__lid,
+.char__mouth {
+  fill: none;
+  stroke: var(--hair);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.char__cheek {
+  fill: var(--cheek);
+  opacity: 0.7;
+}
+.char__mouth-open {
+  fill: var(--cheek);
+  stroke: var(--hair);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.char__eyes-closed {
+  opacity: 0;
+}
+
+/* pivots */
+.char__lean {
+  transform-box: view-box;
+  transform-origin: 50px 116px;
+  transition: transform 500ms var(--ease);
+}
+.char__arm-front {
+  transform-box: view-box;
+  transform-origin: 78px 84px;
+  transition: transform 500ms var(--ease);
+}
+.char__arm-back {
+  transform-box: view-box;
+  transform-origin: 22px 80px;
+  transition: transform 500ms var(--ease);
+}
+.char__body-wrap {
+  transform-box: view-box;
+  transform-origin: 50px 114px;
+}
+.char__foot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.char__flower {
+  transform-box: fill-box;
+}
+
+/* ── poses ──────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* idle breathing */
+  .char__body-wrap {
+    animation: char-breathe 3.2s ease-in-out infinite;
+  }
+  .char--daisy .char__body-wrap {
+    animation-delay: -1.4s;
+  }
+  .is-walking .char__foot--a {
+    animation: char-step 0.36s ease-in-out infinite;
+  }
+  .is-walking .char__foot--b {
+    animation: char-step 0.36s ease-in-out infinite;
+    animation-delay: -0.18s;
+  }
+  .is-walking .char__body-wrap {
+    animation: char-waddle 0.36s ease-in-out infinite;
+  }
+  .is-hopping .char__lean {
+    animation: char-hop 0.9s var(--ease) infinite;
+  }
+  .char__eyes-open {
+    animation: char-blink 5.4s infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .char--daisy .char__eyes-open {
+    animation-delay: -2.2s;
+  }
+}
+
+.is-pulling .char__lean {
+  transform: rotate(-7deg);
+}
+.is-pulling .char__arm-front {
+  transform: rotate(-6deg) translateX(1px);
+}
+.char--daisy.is-pulled .char__lean,
+.is-pulled .char__lean {
+  transform: rotate(5deg);
+}
+
+/* hug: both front arms lift around the other, heads lean in */
+.is-hugging .char__lean {
+  transform: rotate(12deg);
+  animation: none;
+}
+.is-hugging .char__arm-front {
+  transform: rotate(-58deg) translate(-2px, -4px);
+}
+.is-hugging .char__arm-back {
+  transform: rotate(-24deg);
+}
+.is-kissing .char__eyes-open {
+  opacity: 0;
+  animation: none;
+}
+.is-kissing .char__eyes-closed {
+  opacity: 1;
+}
+.is-kissing .char__cheek {
+  opacity: 1;
+}
+.is-kissing .char--daisy .char__mouth--smile {
+  opacity: 0;
+}
+.is-kissing .char--daisy .char__mouth-open {
+  opacity: 1;
+}
+
+@keyframes char-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.015, 0.985);
+  }
+}
+@keyframes char-step {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-3px) rotate(-8deg);
+  }
+}
+@keyframes char-waddle {
+  0%,
+  100% {
+    transform: rotate(-2deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2deg) translateY(-2px);
+  }
+}
+@keyframes char-hop {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  30% {
+    transform: translateY(-9px) rotate(-3deg);
+  }
+}
+@keyframes char-blink {
+  0%,
+  46%,
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+  48% {
+    transform: scaleY(0.1);
+  }
+}

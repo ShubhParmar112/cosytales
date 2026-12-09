@@ -1,0 +1,172 @@
+/* Hallmark · custom · idea: "the page is the length of the rope between Coco and Daisy; scrolling pulls them together while the day turns to evening" · vibe: "warm illustrated storybook, quiet editorial restraint" · paper: cream #FFF8F0 (user palette) · accent: rose-ink #A85A6D (user's dusty rose, deepened for AA) · faces: Gloock / Hanken Grotesk / Caveat · hero: opening envelope over a morning sky, then the Cosytales title card with Coco and Daisy at the page foot · posture: light/roman-serif/warm */
+/* critique: palette, characters, paper and handwriting are the client's explicit brief; restraint comes from one accent, one container, one radius family and only transform/opacity motion */
+/* waive 65 (cream paper + serif): user-specified palette and typography. waive 80 (drawn illustration): original characters are the brief's signature feature. waive 58 (80 words/screen) for the letter: it is a letter. */
+/* waive 62 (JS-hidden states): React SPA, every hidden state is scoped under .js and a noscript note covers the rest. waive 42 (nav shape): wordmark, chapter links and the sound toggle are all the nav needs. answered 28a: no image above the fold; gallery photos lazy-load far below. */
+
+:root {
+  /* palette (user brief) */
+  --cream: #fff8f0;
+  --paper: #fffdf9;
+  --blush: #f6dce3;
+  --blush-deep: #efc9d3;
+  --rose: #d99baa;
+  --rose-ink: #a85a6d;
+  --rose-ink-deep: #8e4558;
+  --cocoa: #4a302d;
+  --cocoa-muted: #6e524e;
+  --cocoa-soft: #8f7470;
+  --sage: #a9b7a0;
+  --sage-deep: #7f9076;
+  --gold: #d8b77a;
+  --gold-soft: #ead6ae;
+  --gold-deep: #c9a466;
+  --night: #321e2b;
+  --night-deep: #1f121b;
+  --night-ink: #f6e9e4;
+  --night-muted: #cdb3b6;
+  --hairline: rgb(74 48 45 / 0.14);
+  --hairline-night: rgb(246 233 228 / 0.16);
+  --shadow-ink: rgb(74 48 45 / 0.16);
+  --shadow-ink-deep: rgb(50 30 43 / 0.28);
+  --white: #ffffff;
+
+  /* character colours */
+  --coco-fur: #8a5a44;
+  --coco-fur-dark: #6b4232;
+  --coco-belly: #e9c9a8;
+  --daisy-fur: #fbeee6;
+  --daisy-fur-dark: #ecd3c8;
+  --daisy-dress: #d99baa;
+  --cheek: #f2a7b5;
+  --skin: #fde3cf;
+  --skin-shade: #f3c9ae;
+  --hair: #5b3a2c;
+  --hair-shine: #7d5544;
+  --coco-hoodie: #efe6d8;
+  --coco-hoodie-shade: #ddd0bd;
+  --daisy-sweater: #f6e39a;
+  --daisy-sweater-shade: #e6cf7a;
+  --shoe: #6e524e;
+  --flame: #f4b653;
+  --flame-core: #fff3d3;
+  --flame-glow: rgb(255 214 140 / 0.55);
+  --flame-glow-0: rgb(255 214 140 / 0);
+  --petal: #ffffff;
+  --petal-heart: #f1c75b;
+  --rope: #b88a5a;
+  --rope-dark: #8c6440;
+
+  /* derived tints and envelope papers (one place for every colour) */
+  --black-a15: rgb(0 0 0 / 0.15);
+  --black-a25: rgb(0 0 0 / 0.25);
+  --black-a50: rgb(0 0 0 / 0.5);
+  --blush-a00: rgb(246 220 227 / 0);
+  --blush-a40: rgb(246 220 227 / 0.4);
+  --cocoa-a05: rgb(74 48 45 / 0.05);
+  --cocoa-a06: rgb(74 48 45 / 0.06);
+  --cocoa-a08: rgb(74 48 45 / 0.08);
+  --cocoa-a10: rgb(74 48 45 / 0.1);
+  --cocoa-a12: rgb(74 48 45 / 0.12);
+  --cocoa-a20: rgb(74 48 45 / 0.2);
+  --cocoa-a25: rgb(74 48 45 / 0.25);
+  --cocoa-a30: rgb(74 48 45 / 0.3);
+  --cream-a60: rgb(255 248 240 / 0.6);
+  --env-blush-deep: #eac2cc;
+  --env-blush-paper: #f8e2e7;
+  --env-blush-shade: #f2d3db;
+  --env-cream-deep: #e6cfb5;
+  --env-cream-paper: #f8ead9;
+  --env-cream-shade: #efdcc6;
+  --env-gold-deep: #e4cc9c;
+  --env-gold-paper: #f5e6c8;
+  --env-gold-shade: #eedab3;
+  --env-rose-deep: #dcadb9;
+  --env-rose-paper: #efd0d8;
+  --env-rose-shade: #e6bdc8;
+  --env-sage-deep: #c9d3be;
+  --env-sage-paper: #e5eadf;
+  --env-sage-shade: #d7dfcf;
+  --gold-a45: rgb(216 183 122 / 0.45);
+  --gold-a55: rgb(216 183 122 / 0.55);
+  --gold-a60: rgb(216 183 122 / 0.6);
+  --night-a16: rgb(50 30 43 / 0.16);
+  --night-a55: rgb(50 30 43 / 0.55);
+  --night-deep-a96: rgb(31 18 27 / 0.96);
+  --night-ink-a06: rgb(246 233 228 / 0.06);
+  --night-ink-a08: rgb(246 233 228 / 0.08);
+  --night-ink-a16: rgb(246 233 228 / 0.16);
+  --paper-a50: rgb(255 253 249 / 0.5);
+  --paper-a85: rgb(255 253 249 / 0.85);
+  --paper-a95: rgb(255 253 249 / 0.95);
+  --rose-a25: rgb(217 155 170 / 0.25);
+  --rose-a30: rgb(217 155 170 / 0.3);
+  --rose-ink-a25: rgb(168 90 109 / 0.25);
+  --rose-seal: #c0707f;
+  --sage-a30: rgb(169 183 160 / 0.3);
+
+  /* type */
+  --font-display: 'Gloock', 'Iowan Old Style', 'Palatino Linotype', ui-serif, serif;
+  --font-body: 'Hanken Grotesk Variable', 'Segoe UI', ui-sans-serif, sans-serif;
+  --font-hand: 'Caveat', 'Segoe Print', cursive;
+  --font-script: 'Hanken Grotesk Variable', 'Noto Sans Devanagari', 'Noto Sans Gujarati', 'Noto Sans Bengali',
+    'Noto Sans Arabic', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Gurmukhi', 'Noto Sans Tamil',
+    'Noto Sans Hebrew', 'Noto Sans Thai', sans-serif;
+
+  --t-display: clamp(2.6rem, 6.4vw, 5.4rem);
+  --t-h2: clamp(2rem, 4.2vw, 3.4rem);
+  --t-h3: 1.5rem;
+  --t-body: 1.0625rem;
+  --t-small: 0.9375rem;
+  --t-hand: 1.55rem;
+
+  /* space (4/8) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* radius family */
+  --r-paper: 4px;
+  --r-panel: 12px;
+  --r-pill: 999px;
+
+  /* layout */
+  --container: 1120px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --measure: 62ch;
+  --stage-clear: 150px; /* room kept free for Coco & Daisy at the bottom of each section */
+  --char-h: 136px; /* height of Coco & Daisy at the foot of the screen */
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --d-ui: 180ms;
+  --d-reveal: 800ms;
+
+  /* shadows */
+  --shadow-soft: 0 1px 2px var(--shadow-ink), 0 12px 32px -12px var(--shadow-ink);
+  --shadow-lift: 0 2px 4px var(--shadow-ink), 0 24px 48px -16px var(--shadow-ink-deep);
+
+  /* film grain (tiny inline SVG noise) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.29 0 0 0 0 0.19 0 0 0 0 0.18 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .6' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.33 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 900px) {
+  :root {
+    --char-h: 112px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --stage-clear: 118px;
+    --char-h: 88px;
+  }
+}

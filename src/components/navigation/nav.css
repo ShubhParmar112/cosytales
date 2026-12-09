@@ -1,0 +1,110 @@
+/* Hallmark · custom · stamp, critique and waivers live in src/styles/tokens.css */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  transition: opacity 600ms var(--ease), transform 600ms var(--ease), background-color 300ms var(--ease),
+    border-color 300ms var(--ease);
+  border-bottom: 1px solid transparent;
+}
+
+.js .nav:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+.nav.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.nav.is-solid {
+  background: var(--cream);
+  border-bottom-color: var(--hairline);
+}
+
+.nav__skip {
+  position: absolute;
+  left: var(--s-4);
+  top: -100px;
+  padding: var(--s-2) var(--s-4);
+  background: var(--paper);
+  border-radius: var(--r-pill);
+  z-index: 2;
+}
+
+.nav__skip:focus-visible {
+  top: var(--s-2);
+}
+
+.nav__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-5);
+  height: 68px;
+}
+
+.nav__mark {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--cocoa);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.nav__links {
+  display: flex;
+  gap: var(--s-5);
+}
+
+.nav__links a,
+.nav__sheet a {
+  color: var(--cocoa-muted);
+  text-decoration: none;
+  font-size: var(--t-small);
+  font-weight: 500;
+  padding: var(--s-2) 0;
+  transition: color var(--d-ui) var(--ease);
+}
+
+.nav__links a:hover,
+.nav__sheet a:hover {
+  color: var(--rose-ink);
+}
+
+.nav__tools {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.nav__menu-btn {
+  display: none;
+}
+
+.nav__sheet {
+  border-top: 1px solid var(--hairline);
+  background: var(--cream);
+}
+
+.nav__sheet nav {
+  display: grid;
+  padding-block: var(--s-3) var(--s-5);
+}
+
+.nav__sheet a {
+  font-size: 1.125rem;
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+@media (max-width: 960px) {
+  .nav__links {
+    display: none;
+  }
+  .nav__menu-btn {
+    display: inline-grid;
+  }
+}

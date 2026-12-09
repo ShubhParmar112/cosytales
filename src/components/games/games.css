@@ -1,0 +1,442 @@
+/* Hallmark · custom · stamp, critique and waivers live in src/styles/tokens.css */
+.playground {
+  background: var(--cream);
+}
+
+/* ── tabs ─────────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-bottom: var(--s-6);
+}
+
+.tabs__tab {
+  min-height: 44px;
+  padding: 0 var(--s-5);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--cocoa-muted);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--d-ui) var(--ease), color var(--d-ui) var(--ease), border-color var(--d-ui) var(--ease);
+}
+
+.tabs__tab:hover {
+  color: var(--cocoa);
+  border-color: var(--cocoa-a30);
+}
+
+.tabs__tab[aria-selected='true'] {
+  background: var(--cocoa);
+  border-color: var(--cocoa);
+  color: var(--paper);
+}
+
+.tabs__intro {
+  margin-bottom: var(--s-5);
+  color: var(--cocoa-muted);
+}
+
+/* ── catch the hearts ─────────────────────────────────────────── */
+.catch__hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--s-3);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.catch__hud span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.catch__hud svg {
+  width: 18px;
+  height: 18px;
+  color: var(--rose-ink);
+}
+
+.catch__time {
+  color: var(--cocoa-muted);
+}
+
+.catch__area {
+  position: relative;
+  height: clamp(400px, 62svh, 540px);
+  overflow: hidden;
+  border-radius: var(--r-panel);
+  background: radial-gradient(90% 70% at 50% 0%, var(--paper) 0%, var(--blush) 100%);
+  border: 1px solid var(--hairline);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.catch__heart {
+  position: absolute;
+  top: -70px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  translate: -50% 0;
+  animation: heart-fall var(--dur) linear forwards;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.catch__heart svg {
+  width: 82%;
+  height: 82%;
+  fill: var(--rose);
+  filter: drop-shadow(0 4px 6px var(--rose-ink-a25));
+  transition: transform 160ms var(--ease);
+}
+
+.catch__heart.is-gold svg {
+  fill: var(--gold);
+}
+
+.catch__heart:hover svg {
+  transform: scale(1.1);
+}
+
+.catch__heart.is-caught {
+  pointer-events: none;
+}
+
+.catch__heart.is-caught svg {
+  animation: heart-pop 320ms var(--ease) forwards;
+}
+
+@keyframes heart-fall {
+  from {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(calc(var(--fall) * 0.5)) rotate(8deg);
+  }
+  to {
+    transform: translateY(var(--fall)) rotate(-6deg);
+  }
+}
+
+@keyframes heart-pop {
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* the game needs its hearts to fall; keep this one animation */
+  .catch__heart {
+    animation-duration: var(--dur) !important;
+  }
+}
+
+.catch__floater {
+  position: absolute;
+  translate: -50% 0;
+  color: var(--rose-ink);
+  font-size: 1.8rem;
+  pointer-events: none;
+  animation: float-up 900ms var(--ease) forwards;
+}
+
+@keyframes float-up {
+  to {
+    transform: translateY(-48px);
+    opacity: 0;
+  }
+}
+
+.catch__card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s-5);
+  padding: var(--s-6);
+  text-align: center;
+}
+
+.catch__card p {
+  max-width: 36ch;
+  color: var(--cocoa-muted);
+  font-size: 1.125rem;
+}
+
+.catch__result {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem) !important;
+  line-height: 1.2;
+  color: var(--cocoa) !important;
+  max-width: 22ch !important;
+}
+
+/* ── quiz ─────────────────────────────────────────────────────── */
+.quiz {
+  max-width: 720px;
+  padding: clamp(24px, 5vw, 48px);
+  border-radius: var(--r-panel);
+  background: var(--paper) var(--paper-fibre);
+  border: 1px solid var(--hairline);
+}
+
+.quiz__progress {
+  color: var(--cocoa-muted);
+  font-size: var(--t-small);
+}
+
+.quiz__q {
+  margin: var(--s-3) 0 var(--s-5);
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+}
+
+.quiz__options {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.quiz__opt {
+  min-height: 52px;
+  padding: var(--s-3) var(--s-5);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-panel);
+  background: var(--cream);
+  color: var(--cocoa);
+  text-align: left;
+  font-size: 1.0625rem;
+  cursor: pointer;
+  transition: background-color var(--d-ui) var(--ease), border-color var(--d-ui) var(--ease), opacity var(--d-ui) var(--ease);
+}
+
+.quiz__opt:hover {
+  border-color: var(--rose);
+  background: var(--blush);
+}
+
+.quiz__opt.is-right {
+  border-color: var(--sage-deep);
+  background: var(--sage-a30);
+}
+
+.quiz__opt.is-wrong {
+  border-color: var(--rose-ink);
+  background: var(--rose-a25);
+}
+
+.quiz__opt.is-dim {
+  opacity: 0.55;
+}
+
+.quiz__opt[aria-disabled='true'] {
+  cursor: default;
+}
+
+.quiz__feedback {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-4);
+  min-height: 1px;
+  margin-top: var(--s-5);
+}
+
+.quiz__feedback p {
+  font-size: 1.125rem;
+}
+
+.quiz--done {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-4);
+  text-align: center;
+}
+
+.quiz__pair {
+  display: flex;
+  height: 110px;
+}
+
+.quiz__pair svg {
+  width: 92px;
+  height: 110px;
+}
+
+.quiz__daisy {
+  transform: scaleX(-1);
+  margin-left: -24px;
+}
+
+.quiz__score {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  line-height: 1;
+}
+
+.quiz__line {
+  max-width: 40ch;
+  color: var(--cocoa-muted);
+  font-size: 1.125rem;
+}
+
+/* ── open when ────────────────────────────────────────────────── */
+.openwhen__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 32px);
+  margin: 0;
+  padding: var(--s-4) 0 0;
+  list-style: none;
+}
+
+.openwhen__grid li {
+  grid-column: span 2;
+}
+
+.openwhen__grid li:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.openwhen__btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--r-paper);
+  transition: transform 300ms var(--ease);
+}
+
+.openwhen__btn:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.openwhen__btn .env__label {
+  bottom: 10%;
+  font-size: clamp(1.15rem, 1.9vw, 1.45rem);
+}
+
+.openwhen__btn.is-read .env__seal {
+  opacity: 0.45;
+}
+
+@media (max-width: 760px) {
+  .openwhen__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .openwhen__grid li,
+  .openwhen__grid li:nth-child(4) {
+    grid-column: auto;
+  }
+  .openwhen__grid li:last-child {
+    grid-column: 1 / -1;
+    width: 60%;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .openwhen__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .openwhen__grid li:last-child {
+    width: 100%;
+  }
+}
+
+.note-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background: var(--night-a55);
+  animation: fade-in 260ms var(--ease);
+  overflow-y: auto;
+}
+
+.note {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(520px, 100%);
+  outline: none;
+}
+
+.note__env {
+  width: min(300px, 70%);
+  transition: transform 600ms var(--ease) 500ms, opacity 400ms var(--ease) 700ms;
+}
+
+.note.is-open .note__env {
+  transform: translateY(30px) scale(0.92);
+  opacity: 0;
+}
+
+.note__card {
+  position: relative;
+  width: 100%;
+  margin-top: -120px;
+  padding: var(--s-7) var(--s-6) var(--s-6);
+  border-radius: var(--r-paper);
+  background: var(--paper) var(--paper-fibre);
+  box-shadow: var(--shadow-lift);
+  transition: opacity 600ms var(--ease) 650ms, transform 700ms var(--ease-spring) 650ms;
+}
+
+.js .note:not(.is-open) .note__card {
+  opacity: 0;
+  transform: translateY(40px) scale(0.96);
+}
+
+.note.is-open .note__card {
+  opacity: 1;
+  transform: none;
+}
+
+.note__card h3 {
+  margin-bottom: var(--s-4);
+  font-size: 2rem;
+  color: var(--rose-ink);
+  line-height: 1.1;
+}
+
+.note__card p {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.note__close {
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-3);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--cocoa-muted);
+  cursor: pointer;
+}
+
+.note__close:hover {
+  background: var(--blush);
+}
+
+.note__close svg {
+  width: 20px;
+  height: 20px;
+}

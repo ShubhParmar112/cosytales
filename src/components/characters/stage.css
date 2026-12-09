@@ -1,0 +1,277 @@
+/* Hallmark · custom · stamp, critique and waivers live in src/styles/tokens.css */
+.stage {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--char-h) + 8px);
+  z-index: 40;
+  pointer-events: none;
+  transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+}
+
+.js .stage:not(.is-active) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.stage.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.stage.is-active.stage--dim {
+  opacity: 0.18;
+}
+
+.stage.is-active.stage--hide {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.stage__rope {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.stage__rope-line {
+  fill: none;
+  stroke: var(--rope);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.stage__rope-twist {
+  fill: none;
+  stroke: var(--rope-dark);
+  stroke-width: 1.3;
+  stroke-dasharray: 2.5 3.5;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.stage__coil ellipse {
+  fill: none;
+  stroke: var(--rope);
+  stroke-width: 2.2;
+}
+
+.stage__coil ellipse:nth-child(2) {
+  stroke: var(--rope-dark);
+}
+
+.stage__char {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  height: var(--char-h);
+  aspect-ratio: 100 / 120;
+  will-change: transform;
+}
+
+.stage__char .char,
+.stage__hop {
+  width: 100%;
+  height: 100%;
+}
+
+.stage__char--daisy .char {
+  transform: scaleX(-1);
+}
+
+.stage__char--coco {
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage__char--coco.is-eager:not(.is-walking):not(.is-hugging) .char__lean {
+    animation: char-hop 1.5s var(--ease) infinite;
+  }
+  .is-hop-once {
+    animation: stage-hop 0.6s var(--ease-spring);
+  }
+}
+
+@keyframes stage-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-14px);
+  }
+}
+
+.stage__hit {
+  position: absolute;
+  inset: 18% 12% 4% 12%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 50% 50% 45% 45%;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.stage--hide .stage__hit {
+  pointer-events: none;
+}
+
+.stage__bubble {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  width: min(270px, 78vw);
+  padding: var(--s-4) var(--s-6) var(--s-4) var(--s-4);
+  background: var(--paper);
+  color: var(--cocoa);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-panel);
+  box-shadow: var(--shadow-lift);
+  font-size: 1.3rem;
+  pointer-events: auto;
+  animation: bubble-in 400ms var(--ease-spring);
+}
+
+.stage__bubble::after {
+  content: '';
+  position: absolute;
+  left: 34px;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  background: var(--paper);
+  border-right: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  transform: rotate(45deg);
+}
+
+.stage__bubble-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--cocoa-muted);
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stage__bubble-close:hover {
+  background: var(--blush);
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.stage__meet {
+  --near: 0;
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--char-h) * 0.55);
+  width: 0;
+  height: 0;
+}
+
+/* soft heart of light behind the pair, warming as they get close */
+.stage__aura {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--char-h) * 2.9);
+  height: calc(var(--char-h) * 2.9);
+  max-width: none;
+  translate: -50% -50%;
+  opacity: var(--near);
+  transform: scale(calc(0.7 + var(--near) * 0.3));
+  overflow: visible;
+}
+.stage__aura-core {
+  stop-color: var(--blush);
+  stop-opacity: 0.85;
+}
+.stage__aura-mid {
+  stop-color: var(--rose);
+  stop-opacity: 0.28;
+}
+.stage__aura-edge {
+  stop-color: var(--rose);
+  stop-opacity: 0;
+}
+
+/* a loose ring of little hearts that twinkle around them */
+.stage__halo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: var(--near);
+}
+.stage__halo-heart {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--char-h) * 0.15 * var(--s));
+  height: calc(var(--char-h) * 0.15 * var(--s));
+  max-width: none;
+  translate: calc(var(--x) * var(--char-h) * 0.95 - 50%) calc(var(--y) * var(--char-h) * 0.62 - 50%);
+}
+.stage__halo-heart--rose {
+  fill: var(--rose);
+}
+.stage__halo-heart--blush {
+  fill: var(--blush-deep);
+}
+.stage__halo-heart--gold {
+  fill: var(--gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage__meet.is-near .stage__aura {
+    animation: aura-beat 2.4s ease-in-out infinite;
+  }
+  .stage__meet.is-near .stage__halo-heart {
+    animation: halo-twinkle 2.8s ease-in-out infinite;
+    animation-delay: calc(var(--d) * -1);
+  }
+}
+
+@keyframes aura-beat {
+  0%,
+  40%,
+  100% {
+    scale: 1;
+  }
+  15% {
+    scale: 1.06;
+  }
+  28% {
+    scale: 1.02;
+  }
+}
+@keyframes halo-twinkle {
+  0%,
+  100% {
+    transform: translateY(0) scale(0.75) rotate(-8deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-6px) scale(1) rotate(8deg);
+    opacity: 1;
+  }
+}
