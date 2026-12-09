@@ -1,24 +1,23 @@
 /* Hallmark · custom · stamp, critique and waivers live in src/styles/tokens.css */
 .finale {
   position: relative;
-  min-height: 100svh;
+  min-height: calc(100svh + var(--dusk));
   display: grid;
   align-content: center;
-  padding: 120px 0 calc(var(--char-h) + 96px);
+  padding: calc(var(--dusk) + 104px) 0 calc(var(--char-h) + 96px);
   overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    var(--night-deep) 0%,
-    var(--night) 45%,
-    var(--rose-ink-deep) 82%,
-    var(--rose) 100%
-  );
+  background:
+    linear-gradient(180deg, var(--blush-deep) 0%, var(--rose) 30%, var(--rose-ink-deep) 58%, var(--dusk-plum) 78%, var(--night-deep) 100%)
+      0 0 / 100% var(--dusk) no-repeat,
+    linear-gradient(180deg, var(--night-deep) 0%, var(--night) 45%, var(--rose-ink-deep) 82%, var(--rose) 100%)
+      0 100% / 100% calc(100% - var(--dusk) + 1px) no-repeat,
+    var(--night-deep);
   color: var(--night-ink);
 }
 
 .finale__sky {
   position: absolute;
-  inset: 0;
+  inset: var(--dusk) 0 0;
   pointer-events: none;
 }
 

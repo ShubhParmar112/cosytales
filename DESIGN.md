@@ -42,15 +42,21 @@ Single source of truth for this project's visual system. Read before any UI chan
 - Radius: 4 (photos, paper), 12 (panels), 999 (buttons, pills). Nothing else.
 - Motion: 180ms for UI state, 600–900ms for reveals, `cubic-bezier(.2,.7,.2,1)`. Only `transform` and `opacity` animate. `prefers-reduced-motion: reduce` → no bobbing, no falling petals, heart draws complete, envelopes open instantly; Coco & Daisy still follow scroll (scroll-linked, user-driven) and the finale shows the hug as a still.
 
+- Day to night: light and dark sections never meet in a hard line. Each change runs through `--dusk` (blush → rose → rose-ink-deep → `--dusk-plum` → night-deep), and the nav bar takes the colour of the section behind it.
+- Shadows: `--shadow-soft` at rest, `--shadow-lift` for hover and floating things. Hover lifts 4px at most; buttons press to 0.975.
+
 ## 4. Components
 - **Button (`.btn`)**: pill, rose-ink fill, paper text; hover darkens, active presses 1px, focus-visible 2px rose-ink ring with 3px offset, disabled 50% opacity. Secondary `.btn--ghost` is a hairline outline.
-- **Polaroid**: paper frame 4px radius, 10px padding, 44px caption strip in Caveat, slight rotation from config, soft two-layer shadow. Button semantics; opens lightbox.
+- **Polaroid**: paper frame 4px radius, 10px padding, 44px caption strip in Caveat, slight rotation from config, soft two-layer shadow. Develops once, when she reaches it. Button semantics; opens lightbox.
 - **Envelope**: SVG body + CSS-3D flap; states closed / opening / open.
+- **Wax seal**: uneven poured edge, raised lip, pressed well, heart standing proud. Flat fills, no glossy gradient.
+- **Letter**: one sheet in three panels that unfold downwards; a faint light change marks each crease.
+- **Timeline**: draws with her scroll (`--draw`), never un-draws; complete under reduced motion.
 - **Dialogs** (lightbox, open-when card, hug): `role="dialog"`, focus moves in, Esc closes, focus returns.
 
 ## 5. Layout
 - Container 1120px max, gutters `clamp(20px, 5vw, 48px)`; measure 62ch for prose.
-- Sections 100–160px vertical rhythm; every section leaves a 140px (desktop) / 110px (mobile) bottom clearance so the fixed characters never cover text.
+- Sections 72–112px vertical padding; the fixed characters are always on screen. When words or buttons pass behind them (never photos: a face should not blur), the strip at their feet blurs softly (`.stage__ground`) so nothing is read through them. The one exception is the cake, which has its own pair.
 - Breakpoints: 640, 900, 1200.
 
 ## 6. Accessibility

@@ -24,6 +24,8 @@
   --night-deep: #1f121b;
   --night-ink: #f6e9e4;
   --night-muted: #cdb3b6;
+  --dusk-plum: #5c3145;
+  --film: #d9cdbf;
   --hairline: rgb(74 48 45 / 0.14);
   --hairline-night: rgb(246 233 228 / 0.16);
   --shadow-ink: rgb(74 48 45 / 0.16);
@@ -51,8 +53,10 @@
   --flame-core: #fff3d3;
   --flame-glow: rgb(255 214 140 / 0.55);
   --flame-glow-0: rgb(255 214 140 / 0);
-  --petal: #ffffff;
-  --petal-heart: #f1c75b;
+  --red-rose: #c5303f;
+  --red-rose-shade: #a92334;
+  --red-rose-light: #d94a56;
+  --red-rose-deep: #7d1626;
   --rope: #b88a5a;
   --rope-dark: #8c6440;
 
@@ -108,7 +112,7 @@
   --font-display: 'Gloock', 'Iowan Old Style', 'Palatino Linotype', ui-serif, serif;
   --font-body: 'Hanken Grotesk Variable', 'Segoe UI', ui-sans-serif, sans-serif;
   --font-hand: 'Caveat', 'Segoe Print', cursive;
-  --font-script: 'Hanken Grotesk Variable', 'Noto Sans Devanagari', 'Noto Sans Gujarati', 'Noto Sans Bengali',
+  --font-script: 'Hanken Grotesk Variable', 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gujarati', 'Noto Sans Bengali',
     'Noto Sans Arabic', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Gurmukhi', 'Noto Sans Tamil',
     'Noto Sans Hebrew', 'Noto Sans Thai', sans-serif;
 
@@ -140,12 +144,14 @@
   --container: 1120px;
   --gutter: clamp(20px, 5vw, 48px);
   --measure: 62ch;
-  --stage-clear: 150px; /* room kept free for Coco & Daisy at the bottom of each section */
+  --dusk: clamp(220px, 36vh, 360px); /* length of every day-to-night blend; Nav.tsx mirrors it */
+  --stage-clear: 150px; /* room kept free for the pair at the foot of the hero */
   --char-h: 136px; /* height of Coco & Daisy at the foot of the screen */
 
   /* motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-develop: cubic-bezier(0.45, 0.05, 0.35, 1);
   --d-ui: 180ms;
   --d-reveal: 800ms;
 

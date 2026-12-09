@@ -96,13 +96,8 @@
   fill: var(--gold);
 }
 
-.char__petal {
-  fill: var(--petal);
-  stroke: var(--daisy-sweater-shade);
-  stroke-width: 0.6;
-}
-.char__flower-heart {
-  fill: var(--petal-heart);
+.char__clip-leaf {
+  fill: var(--sage);
 }
 .char__eye {
   fill: var(--hair);
@@ -158,10 +153,6 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.char__flower {
-  transform-box: fill-box;
-}
-
 /* ── poses ──────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: no-preference) {
   /* idle breathing */

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Gift as GiftIcon, RotateCcw } from 'lucide-react';
 import { gift, people } from '../../config/personalization';
 import { Confetti } from '../animations/Confetti';
+import { Rose } from '../flowers/Rose';
 import { HeartBurst } from '../animations/HeartBurst';
 import { prefersReducedMotion } from '../../hooks/useReducedMotion';
 import { sfx } from '../../utils/audio';
@@ -26,10 +27,7 @@ function Bouquet() {
       <path d="M140 132C156 122 164 106 160 94C146 102 140 116 140 132Z" className="bouquet__leaf" />
       {flowers.map(([x, y, s], i) => (
         <g key={`f${i}`} transform={`translate(${x} ${y}) scale(${s})`}>
-          {Array.from({ length: 12 }).map((_, k) => (
-            <ellipse key={k} cx="0" cy="-12" rx="4.2" ry="10" transform={`rotate(${k * 30})`} className="bouquet__petal" />
-          ))}
-          <circle r="6.5" className="bouquet__heart" />
+          <Rose turn={(i * 47) % 72} />
         </g>
       ))}
       {/* wrapping cone */}

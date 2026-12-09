@@ -109,24 +109,40 @@
   left: 50%;
   top: 56%;
   z-index: 4;
-  display: grid;
-  place-items: center;
-  width: clamp(34px, 16%, 54px);
+  width: clamp(38px, 18%, 64px);
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, var(--rose-seal), var(--rose-ink) 55%, var(--rose-ink-deep));
-  box-shadow: 0 2px 4px var(--cocoa-a25), inset 0 -2px 3px var(--black-a15);
   transform: translate(-50%, -50%);
   transition: transform 400ms var(--ease), opacity 300ms var(--ease);
 }
 
 .env__seal svg {
-  width: 52%;
-  fill: var(--paper-a85);
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px var(--cocoa-a30));
+}
+
+/* wax: a raised lip, a pressed well, and the heart standing proud of it */
+.env__wax {
+  fill: var(--rose-ink);
+  stroke: var(--rose-seal);
+  stroke-width: 0.8;
+}
+.env__wax-rim {
+  fill: var(--rose-seal);
+  transform: translate(0.5px, 0.7px);
+}
+.env__wax-well {
+  fill: var(--rose-ink-deep);
+}
+.env__wax-heart-shade {
+  fill: var(--black-a25);
+}
+.env__wax-heart {
+  fill: var(--rose-seal);
 }
 
 .env.is-open .env__seal {
-  transform: translate(-50%, -50%) scale(0.4);
+  transform: translate(-50%, -20%) scale(0.9);
   opacity: 0;
 }
 

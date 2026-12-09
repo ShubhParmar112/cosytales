@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { Rose } from '../flowers/Rose';
 import { characters } from '../../config/personalization';
 import './characters.css';
 
@@ -15,7 +16,7 @@ type Props = {
 /**
  * Coco and Daisy: a little chibi couple, drawn in SVG.
  * Coco: messy dark hair, a cream hoodie with drawstrings.
- * Daisy: dark hair with soft bangs, a butter-yellow sweater, a tiny daisy clip.
+ * Daisy: dark hair with soft bangs, a butter-yellow sweater, a tiny red rose clip.
  *
  * Both are drawn facing right in a 100 × 120 box; Daisy is mirrored with CSS so
  * she faces left. Poses are CSS classes on a parent:
@@ -125,11 +126,10 @@ export function Character({ who, className = '', style, decorative = true }: Pro
           </g>
 
           {!coco && (
-            <g className="char__flower" transform="translate(72 22)">
-              {Array.from({ length: 8 }).map((_, i) => (
-                <ellipse key={i} className="char__petal" cx="0" cy="-4.6" rx="2.2" ry="4" transform={`rotate(${i * 45})`} />
-              ))}
-              <circle className="char__flower-heart" r="2.6" />
+            <g className="char__flower" transform="translate(75 29) scale(0.42)">
+              <path className="char__clip-leaf" d="M12 8C22 6 30 12 32 22C21 23 13 18 12 8Z" />
+              <path className="char__clip-leaf" d="M-12 10C-22 10 -29 17 -29 27C-19 26 -12 20 -12 10Z" />
+              <Rose turn={20} />
             </g>
           )}
         </g>

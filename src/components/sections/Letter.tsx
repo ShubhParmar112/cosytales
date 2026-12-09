@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { MailOpen, RotateCcw } from 'lucide-react';
 import { characters, letter, people } from '../../config/personalization';
 import { Envelope } from '../interactive/Envelope';
-import { Character } from '../characters/Character';
 import { prefersReducedMotion } from '../../hooks/useReducedMotion';
 import { sfx } from '../../utils/audio';
 import './letter.css';
@@ -46,7 +45,7 @@ export function Letter() {
   return (
     <section id="letter" className={`section letter is-${phase}`} aria-labelledby="letter-title">
       <div className="container">
-        <div className="section-head reveal">
+        <div className="section-head letter__head reveal">
           <h2 id="letter-title">{letter.heading}</h2>
         </div>
 
@@ -70,18 +69,23 @@ export function Letter() {
 
         {phase === 'open' && (
           <article ref={paperRef} className="letter__paper" tabIndex={-1} aria-label="The letter">
+            {/* three panels of one sheet, unfolded around their creases */}
+            <div className="letter__sheet" aria-hidden="true">
+              <span className="letter__fold letter__fold--mid" />
+              <span className="letter__fold letter__fold--top" />
+              <span className="letter__fold letter__fold--low" />
+            </div>
             <p className="letter__greeting hand">{greeting}</p>
             {letter.paragraphs.map((p, i) => (
-              <p key={i} className="letter__para" style={{ animationDelay: `${600 + i * 140}ms` }}>
+              <p key={i} className="letter__para" style={{ animationDelay: `${1150 + i * 140}ms` }}>
                 {p}
               </p>
             ))}
-            <div className="letter__sign" style={{ animationDelay: `${700 + letter.paragraphs.length * 140}ms` }}>
+            <div className="letter__sign" style={{ animationDelay: `${1250 + letter.paragraphs.length * 140}ms` }}>
               <p className="letter__signoff">{letter.signOff},</p>
               <p className="letter__signature hand">
                 <span>{people.myName || `your ${characters.him.name}`}</span>
               </p>
-              <Character who="coco" className="letter__coco" />
             </div>
             <button type="button" className="btn btn--ghost letter__replay" onClick={replay}>
               <RotateCcw aria-hidden="true" />

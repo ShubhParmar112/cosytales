@@ -63,8 +63,8 @@ export const story = {
   beginningLabel: 'Our beginning.',
   counterNote:
     "That's how long you've been part of my story. And I wouldn't change a single thing.",
-  loveHeading: 'One feeling. Since November 1, 2017.',
-  loveNote: 'And somehow, I still find new reasons to fall for you.',
+  /** {days} is counted live from LOVE_START_DATE. */
+  loveLine: '{days} days, one feeling. And somehow, I still find new reasons to fall for you.',
   /**
    * Optional real milestones. Anniversaries are added automatically.
    * Add only things that really happened, e.g.
@@ -186,7 +186,7 @@ export const quiz = {
     {
       enabled: true,
       question: 'Who is more dramatic?',
-      options: ['Me, obviously', 'You, obviously', 'Both of us, equally'],
+      options: ['Mannat, obviously', 'Shubh, obviously', 'Both of us, equally'],
       correct: 'any',
       right: "There's no wrong answer here. There's only the answer we'll argue about later.",
       wrong: '',
@@ -229,7 +229,7 @@ export const quiz = {
   results: {
     perfect: 'Full marks. You know us by heart, which is exactly where you live.',
     good: 'Nearly perfect. We can study together. I volunteer as tutor.',
-    low: "Fewer than expected, but don't worry. We have a whole lifetime of revision.",
+    low: "Fewer than expected, but don't worry. We have loads and loads of time for revision.",
   },
 };
 
@@ -250,17 +250,17 @@ export const openWhen = {
     {
       label: 'Open when you need a smile',
       message:
-        'Somewhere right now, Shubh is practising his hugging technique on a pillow so he is in peak form when he sees you. He is taking it very seriously. Too seriously. There may be a training schedule.',
+        "You know that little smile you're trying to hide right now? That one. It's my favourite thing in the whole world. I hope today gives you a hundred small reasons to wear it. And if it runs out of them, call me. I'll happily be silly until it comes back.",
     },
     {
       label: "Open when you can't sleep",
       message:
-        "Breathe in for four, hold for four, out for four. Do it again. Picture us sitting somewhere quiet, nowhere to be, nothing to fix. I'm right there with you. Goodnight, my love.",
+        "Look for the moon tonight. It's the same one I have, so I've asked it to watch over you until I can. One day I'll be the one pulling the blanket over your shoulders, kissing your forehead and falling asleep with your hand in mine. Until then, come and find me in your dreams. Goodnight, my love.",
     },
     {
       label: 'Open when you need a reminder of how much I love you',
       message:
-        "More than yesterday, which I didn't think was possible, and less than tomorrow, which I'm already looking forward to. You are loved on your best days and your worst ones, and on every ordinary day in between.",
+        "If I could live my whole life again, I'd change just one thing. I'd find you sooner, so I could love you longer. Since I can't, I'll take all the rest of it with you: every birthday, every boring or stressful day. Out of everyone in the whole world, it's you, Mannat. It will always be you.",
     },
   ],
 };
@@ -273,7 +273,7 @@ export const gift = {
   intro: 'It isn’t much to look at from the outside. Go on, pull the ribbon.',
   revealTitle: 'A bouquet that never wilts',
   revealMessage:
-    'Daisies, because they are cheerful and stubborn and bloom almost anywhere, a bit like us. And tucked underneath them, an IOU for one very long hug, to be redeemed in person, no expiry date.',
+    'Red roses, because they have been saying “I love you” for centuries, and I mean it every bit as much. And tucked underneath them, an IOU for one very long hug, to be redeemed in person, no expiry date.',
 };
 
 // ─────────────────────────────────────────────────────────────────────────────

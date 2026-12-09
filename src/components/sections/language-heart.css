@@ -1,6 +1,13 @@
 /* Hallmark · custom · stamp, critique and waivers live in src/styles/tokens.css */
 .heart-scene {
-  background: radial-gradient(120% 70% at 50% 45%, var(--night) 0%, var(--night-deep) 100%);
+  /* dusk above, dawn below, one night between them */
+  padding-block: calc(var(--dusk) + var(--s-5));
+  background:
+    linear-gradient(180deg, var(--blush) 0%, var(--rose) 32%, var(--rose-ink-deep) 58%, var(--dusk-plum) 78%, var(--night-deep) 100%)
+      0 0 / 100% var(--dusk) no-repeat,
+    linear-gradient(0deg, var(--blush) 0%, var(--rose) 32%, var(--rose-ink-deep) 58%, var(--dusk-plum) 78%, var(--night-deep) 100%)
+      0 100% / 100% var(--dusk) no-repeat,
+    var(--night-deep);
   color: var(--night-ink);
 }
 
@@ -22,8 +29,7 @@
 
 .heart-scene__canvas {
   width: 100%;
-  height: min(78svh, 720px);
-  min-height: 360px;
+  height: min(clamp(600px, 90svh, 860px), 96vw);
 }
 
 .heart-scene__message {
@@ -56,7 +62,8 @@
 }
 
 @media (max-width: 640px) {
-  .heart-scene__canvas {
-    height: min(62svh, 460px);
+  /* edge to edge on a phone, so the words can stay readable */
+  .heart-scene__canvas-wrap {
+    width: calc(100% + var(--gutter) * 2);
   }
 }

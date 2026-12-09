@@ -268,16 +268,6 @@
   fill: var(--sage);
 }
 
-.bouquet__petal {
-  fill: var(--paper);
-  stroke: var(--blush-deep);
-  stroke-width: 0.8;
-}
-
-.bouquet__heart {
-  fill: var(--gold);
-}
-
 .bouquet__wrap {
   fill: var(--blush);
   stroke: var(--rose);

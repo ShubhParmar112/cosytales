@@ -2,19 +2,16 @@ import { useCallback, useMemo, useState, type CSSProperties } from 'react';
 import { gallery } from '../../config/personalization';
 import { Polaroid } from './Polaroid';
 import { Lightbox } from './Lightbox';
-import { Character } from '../characters/Character';
+import { Rose } from '../flowers/Rose';
 import './gallery.css';
 
-function PressedDaisy() {
+function PressedRose() {
   return (
-    <svg className="pressed-daisy" viewBox="0 0 80 120" aria-hidden="true">
-      <path d="M40 46C42 70 36 92 44 118" className="pressed-daisy__stem" />
-      <path d="M41 84C52 76 62 78 66 70C56 70 46 74 41 84Z" className="pressed-daisy__leaf" />
-      <g transform="translate(40 34)">
-        {Array.from({ length: 12 }).map((_, i) => (
-          <ellipse key={i} cx="0" cy="-14" rx="4.6" ry="12" transform={`rotate(${i * 30})`} className="pressed-daisy__petal" />
-        ))}
-        <circle r="7" className="pressed-daisy__heart" />
+    <svg className="pressed-rose" viewBox="0 0 80 120" aria-hidden="true">
+      <path d="M40 46C42 70 36 92 44 118" className="pressed-rose__stem" />
+      <path d="M41 84C52 76 62 78 66 70C56 70 46 74 41 84Z" className="pressed-rose__leaf" />
+      <g transform="translate(40 34) scale(1.35)">
+        <Rose turn={12} />
       </g>
     </svg>
   );
@@ -64,7 +61,6 @@ export function Gallery() {
                 </div>
               ))}
             </div>
-            <Character who="coco" className="collection__peek collection__peek--coco" />
           </div>
         </div>
 
@@ -85,8 +81,7 @@ export function Gallery() {
                 onOpen={() => openPhoto(p.src)}
               />
             ))}
-            <PressedDaisy />
-            <Character who="daisy" className="collection__peek collection__peek--daisy" />
+            <PressedRose />
           </div>
         </div>
       </div>

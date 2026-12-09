@@ -68,17 +68,18 @@ function loadScriptFonts(): Promise<void> {
 
 function layout(ctx: CanvasRenderingContext2D, w: number, h: number, stack: string, palette: string[]) {
   const rnd = seeded(1101);
-  const S = Math.min(w * 0.94, h * 0.94, 760);
+  const S = Math.min(w * 0.96, h * 0.94 * (32 / 29), 900);
   const scale = S / 32; // heart is 32 units wide, 29 tall
   const cx = w / 2;
   const cy = h / 2;
-  const f = Math.max(8, Math.min(14, S / 52));
-  const lineH = f * 1.3;
+  // big enough to actually read, on any screen
+  const f = Math.max(13, Math.min(19, S / 43));
+  const lineH = f * 1.36;
   const gap = f * 0.5;
   ctx.font = `500 ${f}px ${stack}`;
   const widths = PHRASES.map((p) => ctx.measureText(p.text).width);
   const items: Item[] = [];
-  let pick = 0;
+  const used: number[] = PHRASES.map(() => 0);
   const toPx = (hx: number) => cx + hx * scale;
   const top = cy - (H_TOP - H_MID) * scale;
   const bottom = cy + (H_MID - H_BOTTOM) * scale;
@@ -93,24 +94,21 @@ function layout(ctx: CanvasRenderingContext2D, w: number, h: number, stack: stri
       let cursor = left;
       let guard = 0;
       while (guard++ < 40) {
-        // deterministic, varied order; fall back to anything shorter that fits
+        // whichever phrase that fits has been seen least, so every language gets its turn
         let chosen = -1;
         const start = Math.floor(rnd() * PHRASES.length);
         for (let k = 0; k < PHRASES.length; k++) {
-          const idx = (start + k + pick) % PHRASES.length;
-          if (cursor + widths[idx] <= right) {
-            chosen = idx;
-            break;
-          }
+          const idx = (start + k) % PHRASES.length;
+          if (cursor + widths[idx] <= right && (chosen < 0 || used[idx] < used[chosen])) chosen = idx;
         }
         if (chosen < 0) break;
         row.push({ i: chosen, x: cursor });
         cursor += widths[chosen] + gap;
-        pick++;
+        used[chosen]++;
       }
       if (!row.length) continue;
-      const used = cursor - gap - left;
-      const shift = (right - left - used) / 2;
+      const filled = cursor - gap - left;
+      const shift = (right - left - filled) / 2;
       for (const r of row) {
         const ang = rnd() * Math.PI * 2;
         const dist = Math.max(w, h) * (0.45 + rnd() * 0.5);
@@ -122,7 +120,7 @@ function layout(ctx: CanvasRenderingContext2D, w: number, h: number, stack: stri
           sy: cy + Math.sin(ang) * dist,
           delay: rnd() * 2600 + (Math.abs(py - cy) / S) * 600,
           color: palette[Math.floor(rnd() * palette.length)],
-          alpha: 0.55 + rnd() * 0.45,
+          alpha: 0.82 + rnd() * 0.18,
         });
       }
     }
@@ -158,10 +156,10 @@ export function LanguageHeart() {
         visibleRef.current = e.isIntersecting;
         if (e.isIntersecting) setStarted(true);
       },
-      { threshold: 0.3 },
+      { threshold: 0.25 },
     );
     pre.observe(el);
-    io.observe(el);
+    io.observe(canvasRef.current!);
     return () => {
       pre.disconnect();
       io.disconnect();
@@ -192,7 +190,7 @@ export function LanguageHeart() {
 
     const size = () => {
       const rect = canvas.getBoundingClientRect();
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = Math.min(rect.width < 640 ? 3 : 2, window.devicePixelRatio || 1);
       w = rect.width;
       h = rect.height;
       canvas.width = Math.round(w * dpr);

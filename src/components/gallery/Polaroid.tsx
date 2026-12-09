@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { ImagePlus } from 'lucide-react';
 import type { Photo } from '../../config/personalization';
 import { asset } from '../../utils/asset';
@@ -18,6 +18,21 @@ type Props = {
  */
 export function Polaroid({ photo, onOpen, onLoaded, variant = 'hang', style, className = '' }: Props) {
   const [state, setState] = useState<'loading' | 'ok' | 'missing'>('loading');
+  const [film, setFilm] = useState<HTMLElement | null>(null);
+  const [developed, setDeveloped] = useState(false);
+
+  // start developing only when she can actually see it
+  useEffect(() => {
+    if (!film || state !== 'ok' || developed) return;
+    if (!('IntersectionObserver' in window)) {
+      setDeveloped(true);
+      return;
+    }
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setDeveloped(true), { threshold: 0.35 });
+    io.observe(film);
+    return () => io.disconnect();
+  }, [film, state, developed]);
+
   const tilt = photo.tilt ?? 0;
   const frameStyle = { ...style, '--tilt': `${tilt}deg` } as CSSProperties;
 
@@ -46,7 +61,7 @@ export function Polaroid({ photo, onOpen, onLoaded, variant = 'hang', style, cla
 
   const inner = (
     <>
-      <span className="polaroid__image">{img}</span>
+      <span ref={setFilm} className="polaroid__image">{img}</span>
       <span className="polaroid__caption hand">{photo.caption}</span>
     </>
   );
@@ -55,7 +70,7 @@ export function Polaroid({ photo, onOpen, onLoaded, variant = 'hang', style, cla
     return (
       <button
         type="button"
-        className={`polaroid polaroid--${variant} is-ready ${className}`}
+        className={`polaroid polaroid--${variant} is-ready ${developed ? 'is-developed' : ''} ${className}`}
         style={frameStyle}
         onClick={onOpen}
         aria-label={`Open photo: ${photo.caption}`}

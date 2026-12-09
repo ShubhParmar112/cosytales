@@ -1,0 +1,21 @@
+/* Hallmark · custom · stamp, critique and waivers live in src/styles/tokens.css */
+.rose__petal {
+  fill: var(--red-rose);
+  stroke: var(--red-rose-deep);
+  stroke-width: 0.9;
+}
+
+.rose__petal--outer {
+  fill: var(--red-rose-shade);
+}
+
+.rose__petal--core {
+  fill: var(--red-rose-light);
+}
+
+.rose__furl {
+  fill: none;
+  stroke: var(--red-rose-deep);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}

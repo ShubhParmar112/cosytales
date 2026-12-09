@@ -1,12 +1,17 @@
 /* Hallmark · custom · stamp, critique and waivers live in src/styles/tokens.css */
 .nav {
+  --nav-bg: var(--cream);
+  --nav-ink: var(--cocoa);
+  --nav-link: var(--cocoa-muted);
+  --nav-hover: var(--rose-ink);
+  --nav-line: var(--hairline);
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 50;
-  transition: opacity 600ms var(--ease), transform 600ms var(--ease), background-color 300ms var(--ease),
-    border-color 300ms var(--ease);
+  transition: opacity 600ms var(--ease), transform 600ms var(--ease), background-color 500ms var(--ease),
+    border-color 500ms var(--ease);
   border-bottom: 1px solid transparent;
 }
 
@@ -20,9 +25,30 @@
   transform: none;
 }
 
+.nav--blush {
+  --nav-bg: var(--blush);
+}
+
+.nav--night {
+  --nav-bg: var(--night-deep);
+  --nav-ink: var(--night-ink);
+  --nav-link: var(--night-muted);
+  --nav-hover: var(--night-ink);
+  --nav-line: var(--hairline-night);
+}
+
 .nav.is-solid {
-  background: var(--cream);
-  border-bottom-color: var(--hairline);
+  background: var(--nav-bg);
+  border-bottom-color: var(--nav-line);
+}
+
+.nav .icon-btn {
+  border-color: var(--nav-line);
+  color: var(--nav-ink);
+}
+
+.nav--night .icon-btn:hover {
+  background: var(--night-ink-a08);
 }
 
 .nav__skip {
@@ -50,7 +76,8 @@
 .nav__mark {
   font-family: var(--font-display);
   font-size: 1.5rem;
-  color: var(--cocoa);
+  color: var(--nav-ink);
+  transition: color 500ms var(--ease);
   text-decoration: none;
   letter-spacing: -0.01em;
 }
@@ -62,17 +89,23 @@
 
 .nav__links a,
 .nav__sheet a {
-  color: var(--cocoa-muted);
+  color: var(--nav-link);
   text-decoration: none;
   font-size: var(--t-small);
   font-weight: 500;
   padding: var(--s-2) 0;
-  transition: color var(--d-ui) var(--ease);
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 4px) / 100% 1px no-repeat;
+  background-size: 0 1px;
+  transition: color var(--d-ui) var(--ease), background-size 260ms var(--ease);
+}
+
+.nav__links a:hover {
+  background-size: 100% 1px;
 }
 
 .nav__links a:hover,
 .nav__sheet a:hover {
-  color: var(--rose-ink);
+  color: var(--nav-hover);
 }
 
 .nav__tools {
@@ -85,8 +118,8 @@
 }
 
 .nav__sheet {
-  border-top: 1px solid var(--hairline);
-  background: var(--cream);
+  border-top: 1px solid var(--nav-line);
+  background: var(--nav-bg);
 }
 
 .nav__sheet nav {
@@ -97,7 +130,7 @@
 .nav__sheet a {
   font-size: 1.125rem;
   padding: var(--s-3) 0;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--nav-line);
 }
 
 @media (max-width: 960px) {

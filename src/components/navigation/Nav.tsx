@@ -12,15 +12,48 @@ const LINKS = [
   { href: '#cake', label: 'Make a wish' },
 ];
 
+type Tone = 'cream' | 'blush' | 'night';
+
+/** Sections whose sky is not plain morning cream. */
+const TONES: Record<string, Tone> = { photos: 'blush', languages: 'night', letter: 'blush', gift: 'blush', cake: 'blush', finale: 'night' };
+/** These two fade from cream to blush on the way down. */
+const FADES = ['photos', 'gift'];
+const THEME: Record<Tone, string> = { cream: '--cream', blush: '--blush', night: '--night-deep' };
+
+/** The colour of the page right behind the bar, so the bar follows the day into night. */
+function toneNow(): Tone {
+  const y = 34;
+  const dusk = Math.min(360, Math.max(220, window.innerHeight * 0.36)); // --dusk
+  for (const [id, tone] of Object.entries(TONES)) {
+    const r = document.getElementById(id)?.getBoundingClientRect();
+    if (!r || r.top > y || r.bottom <= y) continue;
+    if (FADES.includes(id)) return y - r.top > r.height * 0.5 ? 'blush' : 'cream';
+    if (tone !== 'night') return tone;
+    const dark = r.top + dusk * 0.5 <= y && (id === 'finale' || r.bottom - dusk * 0.5 > y);
+    return dark ? 'night' : 'blush';
+  }
+  return 'cream';
+}
+
 export function Nav({ visible }: { visible: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [tone, setTone] = useState<Tone>('cream');
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
+    const on = () => {
+      setScrolled(window.scrollY > 24);
+      setTone(toneNow());
+    };
     on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
+
+  // the phone's own status bar follows along
+  useEffect(() => {
+    const colour = getComputedStyle(document.documentElement).getPropertyValue(THEME[tone]).trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colour);
+  }, [tone]);
 
   useEffect(() => {
     if (!menu) return;
@@ -30,7 +63,7 @@ export function Nav({ visible }: { visible: boolean }) {
   }, [menu]);
 
   return (
-    <header className={`nav ${visible ? 'is-visible' : ''} ${scrolled || menu ? 'is-solid' : ''}`}>
+    <header className={`nav ${visible ? 'is-visible' : ''} ${scrolled || menu ? 'is-solid' : ''} nav--${tone} ${tone === 'night' ? 'on-night' : ''}`}>
       <a className="nav__skip" href="#main">
         Skip to the story
       </a>

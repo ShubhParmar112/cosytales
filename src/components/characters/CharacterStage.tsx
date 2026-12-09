@@ -28,13 +28,44 @@ gsap.registerPlugin(ScrollTrigger);
 /** Share of the page over which Daisy walks to Coco; the rest brings them to centre stage. */
 const TRAVEL_END = 0.86;
 
+/** Things that go soft behind the pair. Photos are left out on purpose: a face should never blur. */
+const WORDS = 'h2, h3, p, li, dt, dd, label, figcaption';
+const THINGS = 'a, button:not(.polaroid), input, .calendar, .counter__unit, .catch__area, .gift__box, .heart-scene__canvas';
+
+type Box = { l: number; r: number; t: number; b: number };
+
+/** Boxes of everything readable or tappable inside the strip where the pair stands. */
+function contentInStrip(main: HTMLElement, top: number, bottom: number): Box[] {
+  const out: Box[] = [];
+  const range = document.createRange();
+  main.querySelectorAll<HTMLElement>(`${WORDS}, ${THINGS}`).forEach((el) => {
+    if (el.classList.contains('hero__label')) return; // their own name tags
+    let r: DOMRect = el.getBoundingClientRect();
+    if (r.bottom < top || r.top > bottom || r.width < 4) return;
+    if (el.matches(WORDS)) {
+      // the words themselves, not the empty rest of the line
+      range.selectNodeContents(el);
+      r = range.getBoundingClientRect();
+      if (r.bottom < top || r.top > bottom || r.width < 4) return;
+    }
+    // only the middle of the canvas holds the heart's tip
+    const inset = el.tagName === 'CANVAS' ? r.width * 0.38 : 0;
+    out.push({ l: r.left + inset, r: r.right - inset, t: r.top, b: r.bottom });
+  });
+  return out;
+}
+
+const hits = (boxes: Box[], l: number, r: number, t: number, b: number) =>
+  boxes.some((x) => x.l < r && x.r > l && x.t < b && x.b > t);
+
 /**
  * The signature of Cosytales: Coco stays at the bottom-left, Daisy starts at the
  * bottom-right, and a rope joins them. Page scroll progress (not a timer) pulls
  * her in. At the real bottom of the page they meet, hug and kiss.
  *
  * Everything per-frame is written straight to the DOM (transforms, a path `d`),
- * so React never re-renders while she scrolls.
+ * so React never re-renders while she scrolls. Both stay on screen the whole way; when
+ * words or buttons pass behind them, the page blurs softly at their feet.
  */
 export function CharacterStage({ active }: { active: boolean }) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -64,6 +95,7 @@ export function CharacterStage({ active }: { active: boolean }) {
     const ropeGroup = ropeGroupRef.current!;
     const coil = coilRef.current!;
     const meet = meetRef.current!;
+    const main = document.getElementById('main')!;
     const reduced = prefersReducedMotion();
 
     let velocity = 0;
@@ -99,6 +131,30 @@ export function CharacterStage({ active }: { active: boolean }) {
     let raf = 0;
     let walkingClass = false;
     const t0 = performance.now();
+
+    // She never leaves the page: when words pass behind the pair, the page goes soft
+    // at their feet instead. Only at the cake do they step off, for the cake's own pair.
+    let away = 0;
+    let wantsAway = false;
+    let soft = false;
+    let clearSince = 0;
+    let lastLook = 0;
+
+    const look = (now: number, cocoX: number, daisyX: number, W: number, S: number) => {
+      const vh = window.innerHeight;
+      const friend = main.querySelector('.cake__friend')?.getBoundingClientRect();
+      wantsAway = !met && !!friend && friend.top < vh - 24 && friend.bottom > 60;
+      const blocked =
+        !met && !wantsAway && hits(contentInStrip(main, vh - S - 8, vh), cocoX - 8, daisyX + W + 8, vh - S - 4, vh);
+      if (blocked) clearSince = 0;
+      else if (soft && !clearSince) clearSince = now;
+      // wait a beat before clearing, so it doesn't flicker between two paragraphs
+      const next = blocked || (soft && !met && !wantsAway && now - clearSince < 420);
+      if (next !== soft) {
+        soft = next;
+        setClass(stage, 'is-soft', soft);
+      }
+    };
 
     const setClass = (el: Element, cls: string, on: boolean) => el.classList.toggle(cls, on);
 
@@ -140,10 +196,18 @@ export function CharacterStage({ active }: { active: boolean }) {
       if (p2 === 0) cocoX = margin;
       const daisyX = cocoX + gap;
 
+      const handY = ground - H + H * (86 / 120);
+      if (now - lastLook > 110) {
+        lastLook = now;
+        look(now, cocoX, daisyX, W, S);
+      }
+      away += ((wantsAway ? 1 : 0) - away) * (reduced ? 1 : 0.14);
+      const awayY = away * H * 1.45;
+
       // Coco gets more excited the closer she gets
       const eager = !met && p1 > 0.55 && p1 < 1;
-      coco.style.transform = `translate3d(${cocoX.toFixed(1)}px, 0, 0)`;
-      daisy.style.transform = `translate3d(${daisyX.toFixed(1)}px, 0, 0)`;
+      coco.style.transform = `translate3d(${cocoX.toFixed(1)}px, ${awayY.toFixed(1)}px, 0)`;
+      daisy.style.transform = `translate3d(${daisyX.toFixed(1)}px, ${awayY.toFixed(1)}px, 0)`;
 
       const walking = moving && !met;
       if (walking !== walkingClass) {
@@ -157,7 +221,8 @@ export function CharacterStage({ active }: { active: boolean }) {
       setClass(coco, 'is-eager', eager);
 
       // ── rope ────────────────────────────────────────────────────
-      const handY = ground - H + H * (86 / 120);
+      const y1 = handY + awayY;
+      const y2 = handY + awayY;
       const x1 = cocoX + W * 0.98;
       const x2 = daisyX + W * 0.02;
       const dist = Math.max(0, x2 - x1);
@@ -167,18 +232,18 @@ export function CharacterStage({ active }: { active: boolean }) {
       const sag = Math.min(ground - handY - 3, dist * (0.025 + 0.085 * (1 - tension)) + sway);
       const c1x = x1 + dist * 0.28;
       const c2x = x2 - dist * 0.28;
-      const cy = handY + sag * 1.33;
-      const d = `M${x1.toFixed(1)} ${handY.toFixed(1)}C${c1x.toFixed(1)} ${cy.toFixed(1)} ${c2x.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${handY.toFixed(1)}`;
+      const drop = sag * 1.33;
+      const d = `M${x1.toFixed(1)} ${y1.toFixed(1)}C${c1x.toFixed(1)} ${(y1 + drop).toFixed(1)} ${c2x.toFixed(1)} ${(y2 + drop).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
       rope.setAttribute('d', d);
       twist.setAttribute('d', d);
-      ropeGroup.style.opacity = String(clamp(1 - meetT * 2.2) * (dist > 2 ? 1 : 0));
+      ropeGroup.style.opacity = (clamp(1 - meetT * 2.2) * (dist > 2 ? 1 : 0)).toFixed(2);
 
       // reeled-in rope piles up as a coil by Coco's feet
       const k = H / 136;
       const coilR = (3 + shown * 15) * k;
       coil.setAttribute(
         'transform',
-        `translate(${(cocoX + W * 0.86).toFixed(1)} ${(ground - 3 * k).toFixed(1)})`,
+        `translate(${(cocoX + W * 0.86).toFixed(1)} ${(ground - 3 * k + awayY).toFixed(1)})`,
       );
       coil.style.opacity = String(clamp(1 - meetT * 2.2));
       const rings = coil.children;
@@ -190,6 +255,7 @@ export function CharacterStage({ active }: { active: boolean }) {
       }
 
       meet.style.transform = `translate3d(${(cocoX + (gap + W) / 2).toFixed(1)}px, 0, 0)`;
+      meet.style.opacity = (1 - away).toFixed(2);
       // the closer they are, the warmer the light around them
       const near = Math.max(clamp((p1 - 0.7) / 0.3) * 0.45, p2 * 0.75, meetT);
       if (Math.abs(near - nearShown) > 0.01 || (near === 0) !== (nearShown === 0)) {
@@ -263,6 +329,7 @@ export function CharacterStage({ active }: { active: boolean }) {
       aria-label={`${characters.him.name} and ${characters.her.name}`}
       role="group"
     >
+      <div className="stage__ground" aria-hidden="true" />
       <svg className="stage__rope" aria-hidden="true">
         <g ref={coilRef} className="stage__coil">
           <ellipse cx="0" cy="0" rx="3" ry="1" />

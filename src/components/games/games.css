@@ -1,6 +1,6 @@
 /* Hallmark · custom · stamp, critique and waivers live in src/styles/tokens.css */
 .playground {
-  background: var(--cream);
+  background: linear-gradient(180deg, var(--blush) 0%, var(--cream) 100%) 0 0 / 100% var(--dusk) no-repeat, var(--cream);
 }
 
 /* ── tabs ─────────────────────────────────────────────────────── */
@@ -318,7 +318,7 @@
 }
 
 .openwhen__btn:hover {
-  transform: translateY(-6px) rotate(-1deg);
+  transform: translateY(-4px);
 }
 
 .openwhen__btn .env__label {
@@ -330,7 +330,7 @@
   opacity: 0.45;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .openwhen__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -340,7 +340,7 @@
   }
   .openwhen__grid li:last-child {
     grid-column: 1 / -1;
-    width: 60%;
+    width: min(100%, 360px);
     justify-self: center;
   }
 }

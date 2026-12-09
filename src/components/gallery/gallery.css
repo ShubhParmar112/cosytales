@@ -52,7 +52,7 @@ button.polaroid {
 }
 
 button.polaroid:hover {
-  transform: translateY(-6px) scale(1.02);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-lift);
   z-index: 5;
 }
@@ -63,7 +63,7 @@ button.polaroid:hover {
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 2px;
-  background: var(--blush);
+  background: var(--film);
 }
 
 .polaroid__image img {
@@ -88,17 +88,17 @@ button.polaroid:hover {
   opacity: 0;
 }
 
-.polaroid.is-ready .polaroid__image img {
-  animation: photo-develop 1.6s var(--ease);
-}
-
-@keyframes photo-develop {
-  from {
-    opacity: 0;
-    filter: sepia(0.6) brightness(1.4) blur(4px);
+/* develops once, like the real thing: milky film, then shapes, then colour */
+@media (prefers-reduced-motion: no-preference) {
+  .polaroid.is-ready .polaroid__image img {
+    transition: opacity 1800ms var(--ease-develop), filter 3000ms var(--ease-develop), scale 600ms var(--ease);
   }
-  to {
-    opacity: 1;
+  .polaroid.is-ready:not(.is-developed) .polaroid__image img {
+    opacity: 0;
+    filter: sepia(0.8) saturate(0.2) contrast(0.6) brightness(1.3);
+  }
+  button.polaroid.is-developed:hover .polaroid__image img {
+    scale: 1.025;
   }
 }
 
@@ -110,7 +110,7 @@ button.polaroid:hover {
   justify-items: center;
   gap: var(--s-2);
   padding: var(--s-3);
-  background: repeating-linear-gradient(135deg, var(--blush) 0 10px, var(--paper-a50) 10px 20px);
+  background: var(--blush);
   color: var(--cocoa-muted);
   font-size: var(--t-small);
 }
@@ -199,19 +199,6 @@ button.polaroid:hover {
   box-shadow: 0 1px 2px var(--shadow-ink);
 }
 
-.collection__peek {
-  position: absolute;
-  width: 72px;
-  height: auto;
-  pointer-events: none;
-}
-
-.collection__peek--coco {
-  right: -14px;
-  top: -62px;
-  rotate: 6deg;
-}
-
 /* ── collection 2: editorial collage ─────────────────────────── */
 .collage {
   position: relative;
@@ -268,7 +255,7 @@ button.polaroid:hover {
   font-size: 1.6rem;
 }
 
-.pressed-daisy {
+.pressed-rose {
   position: absolute;
   left: 2%;
   bottom: 0;
@@ -277,31 +264,15 @@ button.polaroid:hover {
   opacity: 0.9;
 }
 
-.pressed-daisy__stem {
+.pressed-rose__stem {
   fill: none;
   stroke: var(--sage-deep);
   stroke-width: 2.5;
   stroke-linecap: round;
 }
 
-.pressed-daisy__leaf {
+.pressed-rose__leaf {
   fill: var(--sage);
-}
-
-.pressed-daisy__petal {
-  fill: var(--paper);
-  stroke: var(--blush-deep);
-}
-
-.pressed-daisy__heart {
-  fill: var(--gold);
-}
-
-.collection__peek--daisy {
-  right: 0;
-  bottom: -8px;
-  z-index: 0;
-  rotate: -8deg;
 }
 
 @media (max-width: 760px) {
@@ -322,7 +293,7 @@ button.polaroid:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: auto;
     gap: var(--s-7) var(--s-4);
-    padding-bottom: 96px;
+    padding-bottom: var(--s-5);
   }
   .collage__item--1,
   .collage__item--2,
@@ -337,6 +308,11 @@ button.polaroid:hover {
     width: 86%;
     justify-self: center;
   }
+  .pressed-rose {
+    left: auto;
+    right: 14%;
+    bottom: 112px;
+  }
   .collage__item .polaroid__caption {
     font-size: 1.35rem;
   }
@@ -344,9 +320,6 @@ button.polaroid:hover {
     justify-items: start;
     text-align: left;
     margin-left: 0;
-  }
-  .collection__peek {
-    width: 56px;
   }
 }
 

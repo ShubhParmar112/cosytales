@@ -7,12 +7,12 @@ A birthday website for one person. She opens an envelope, scrolls, and while she
 Inside:
 
 - **Opening:** a morning sky and a sealed envelope ("Hey, my favourite person.")
-- **Our story:** 1 November 2017, a live years-to-seconds counter, a timeline that adds every anniversary on its own, and a separate love counter with a ticking clock
+- **Our story:** 1 November 2017, a live years-to-seconds counter, a timeline that adds every anniversary on its own and draws itself as you scroll, and one line that counts the days since
 - **Photos:** two scrapbook collections (yours pegged to a clothesline, hers as a taped collage) with a full-screen viewer: arrows, swipe, slideshow, Esc
 - **Love in every language:** a few hundred phrases of "I love you" in 32 languages that fly in and form a beating heart (Canvas)
 - **The letter:** an envelope that opens, a letter that unfolds, a handwritten signature, and a replay button
 - **Playground:** *Catch the hearts* (30 seconds), *How well do you know us?* (quiz), *Open when…* (five letters)
-- **A gift:** pull the ribbon, the lid flies off, a bouquet of daisies rises, confetti
+- **A gift:** pull the ribbon, the lid flies off, a bouquet of red roses rises, confetti
 - **Finale:** an evening sky, the meeting, and a full-screen *One more hug?*
 - **Sound:** an original music-box tune generated in the browser. It starts when she taps "Open your little surprise" (the opening screen reminds her to turn her volume up) and loops for as long as the page is open. There is no off button.
 - **Secret:** click Coco five times.

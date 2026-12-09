@@ -23,7 +23,7 @@ export const PHRASES: Phrase[] = [
   { lang: 'el', name: 'Greek', text: 'Σ’αγαπώ' },
   { lang: 'id', name: 'Indonesian', text: 'Aku cinta kamu' },
   { lang: 'sw', name: 'Swahili', text: 'Nakupenda' },
-  { lang: 'ga', name: 'Irish', text: 'Gráím thú' },
+  { lang: 'ga', name: 'Irish', text: 'Gráim thú' },
   { lang: 'fi', name: 'Finnish', text: 'Minä rakastan sinua' },
   { lang: 'vi', name: 'Vietnamese', text: 'Anh yêu em' },
   { lang: 'tl', name: 'Filipino', text: 'Mahal kita' },
@@ -38,6 +38,7 @@ export const PHRASES: Phrase[] = [
 
 /** Google Fonts families that cover the non-Latin scripts above. Loaded subset to these phrases only. */
 export const SCRIPT_FONTS = [
+  'Noto Sans', // Greek, with its accents
   'Noto Sans Devanagari',
   'Noto Sans Gujarati',
   'Noto Sans Bengali',
