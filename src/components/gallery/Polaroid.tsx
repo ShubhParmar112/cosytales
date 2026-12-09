@@ -45,6 +45,7 @@ export function Polaroid({ photo, onOpen, onLoaded, variant = 'hang', style, cla
         decoding="async"
         width={800}
         height={1000}
+        style={photo.focus ? { objectPosition: photo.focus } : undefined}
         onLoad={() => {
           setState('ok');
           onLoaded?.(photo.src);

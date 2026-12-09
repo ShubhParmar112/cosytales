@@ -74,14 +74,14 @@ Things I deliberately did **not** invent: her name, your name, her birthday, you
 Put them here (the names matter):
 
 ```
-public/images/me/photo-1.jpg … photo-4.jpg     ← you   ("That's me")
-public/images/her/photo-1.jpg … photo-4.jpg    ← her   ("That's my favourite girl")
+public/images/me/photo-1.jpg … photo-4.webp    ← you   ("That's me")
+public/images/her/photo-1.jpg … photo-5.jpg    ← her   ("That's my favourite girl")
 ```
 
 - Any of jpg, webp, avif or png works. If you change a file name or extension, change the `src` for it in `gallery` in the config.
 - Aim for about 1600px on the long side and under 400 KB each. Squoosh (https://squoosh.app) converts to WebP in the browser. Portrait (4:5) crops look best.
 - Until a file is there, the page shows an empty frame saying where it goes. Missing photos are never replaced with anything.
-- Fewer than four? Delete that entry from the config.
+- Fewer? Delete that entry from the config.
 
 > **Privacy:** a GitHub Pages site is public. Anyone with the link can open it and see the photos and letter. Search engines are asked not to index it (`noindex`), but that is a request, not a lock. Only add what you're both happy to share.
 

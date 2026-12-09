@@ -4,3 +4,5 @@ dist
 .hallmark
 *.log
 *.tsbuildinfo
+# full-size photos with their private details; never publish
+originals

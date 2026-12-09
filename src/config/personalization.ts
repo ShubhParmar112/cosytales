@@ -92,6 +92,8 @@ export type Photo = {
   caption: string;
   /** Degrees of tilt on the scrapbook page. */
   tilt?: number;
+  /** Which part stays in the frame when the photo is cropped, e.g. '42% 50%'. Full-screen always shows all of it. */
+  focus?: string;
 };
 
 export const gallery = {
@@ -102,20 +104,21 @@ export const gallery = {
     title: "That's me",
     caption: "The guy who's ridiculously lucky to have you.",
     photos: [
-      { src: 'images/me/photo-1.jpg', alt: 'A photo of me', caption: 'Exhibit A', tilt: -3 },
-      { src: 'images/me/photo-2.jpg', alt: 'A photo of me', caption: 'Trying to look cool', tilt: 2 },
-      { src: 'images/me/photo-3.jpg', alt: 'A photo of me', caption: 'Thinking of you, probably', tilt: -1.5 },
-      { src: 'images/me/photo-4.jpg', alt: 'A photo of me', caption: 'Still lucky', tilt: 3 },
+      { src: 'images/me/photo-1.jpg', alt: 'Me crouching down to stroke a ginger cat', caption: 'Exhibit A', tilt: -3 },
+      { src: 'images/me/photo-2.jpg', alt: 'Me drinking from a can under blue neon lights', caption: 'Trying to look cool', tilt: 2 },
+      { src: 'images/me/photo-3.jpg', alt: 'Me smiling and taking a photo of my reflection', caption: 'Thinking of you, probably', tilt: -1.5 },
+      { src: 'images/me/photo-4.webp', alt: 'Me with a white hair clip on my head, giving two thumbs up', caption: 'Still lucky', tilt: 3 },
     ] as Photo[],
   },
   her: {
     title: "That's my favourite girl",
     caption: 'My favourite human, in every possible universe.',
     photos: [
-      { src: 'images/her/photo-1.jpg', alt: 'A photo of her', caption: 'My favourite view', tilt: -2 },
-      { src: 'images/her/photo-2.jpg', alt: 'A photo of her', caption: 'That smile', tilt: 2.5 },
-      { src: 'images/her/photo-3.jpg', alt: 'A photo of her', caption: 'Every universe, you', tilt: -1 },
-      { src: 'images/her/photo-4.jpg', alt: 'A photo of her', caption: 'Mine to miss', tilt: 1.5 },
+      { src: 'images/her/photo-1.jpg', alt: 'Her in a black top with earphones in, smiling softly, hair blowing across her face', caption: 'That smile', tilt: -2, focus: '48% 50%' },
+      { src: 'images/her/photo-2.jpg', alt: 'Her in glasses and a lilac top, pouting with her head tilted', caption: 'Prettiest in any frame', tilt: 2.5, focus: '50% 20%' },
+      { src: 'images/her/photo-3.jpg', alt: 'Her in a blue embroidered kurta and silver earrings, pouting to the side', caption: 'Every universe, you', tilt: -1, focus: '42% 50%' },
+      { src: 'images/her/photo-4.jpg', alt: 'A close-up of her blowing a kiss, wearing big silver earrings', caption: 'Mine to miss', tilt: 1.5, focus: '50% 20%' },
+      { src: 'images/her/photo-5.jpg', alt: 'Her in a pink shirt in soft evening light, pouting at the camera', caption: 'Home looks like you', tilt: -2, focus: '50% 50%' },
     ] as Photo[],
   },
 };
