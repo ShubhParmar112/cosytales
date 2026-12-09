@@ -140,8 +140,16 @@
   justify-content: space-between;
   z-index: 1;
 }
+/* invisible, generous tap area around the thin candles */
+.cake__candles.is-live::before {
+  content: '';
+  position: absolute;
+  inset: -20px -24px 0;
+  cursor: pointer;
+}
 
 .candle {
+  position: relative;
   width: clamp(16px, 3.4vw, 22px);
   padding: 0;
   border: 0;
@@ -151,6 +159,7 @@
 }
 .candle:disabled {
   cursor: default;
+  pointer-events: none;
 }
 .candle svg {
   display: block;

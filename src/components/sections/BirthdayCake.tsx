@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { Mic, RotateCcw, Wind } from 'lucide-react';
 import { cake, people } from '../../config/personalization';
 import { Character } from '../characters/Character';
 import { Confetti } from '../animations/Confetti';
 import { HeartBurst } from '../animations/HeartBurst';
-import { sfx } from '../../utils/audio';
+import { hushForMic, sfx } from '../../utils/audio';
 import './cake.css';
 
 type MicState = 'off' | 'listening' | 'denied';
@@ -18,6 +18,8 @@ export function BirthdayCake() {
   const litRef = useRef(lit);
   litRef.current = lit;
   const micStop = useRef<(() => void) | null>(null);
+  const opening = useRef(false);
+  const sceneRef = useRef<HTMLDivElement>(null);
 
   const allOut = lit.every((l) => !l);
 
@@ -47,6 +49,22 @@ export function BirthdayCake() {
 
   useEffect(() => () => micStop.current?.(), []);
 
+  // candles are thin, so a tap anywhere near one counts as a tap on it
+  const blowNearest = (e: MouseEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return;
+    let best = -1;
+    let bestD = 36;
+    e.currentTarget.querySelectorAll('.candle').forEach((el, i) => {
+      const r = el.getBoundingClientRect();
+      const d = Math.abs(r.left + r.width / 2 - e.clientX);
+      if (litRef.current[i] && d < bestD) {
+        best = i;
+        bestD = d;
+      }
+    });
+    if (best >= 0) blow(best);
+  };
+
   const blowAll = () => {
     litRef.current.forEach((l, i) => {
       if (l) window.setTimeout(() => blow(i), i * 140);
@@ -58,17 +76,21 @@ export function BirthdayCake() {
   };
 
   const listen = async () => {
-    if (mic === 'listening') return;
+    if (mic === 'listening' || opening.current) return;
+    opening.current = true;
+    hushForMic(true);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } });
       const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       const ctx = new AC();
+      if (ctx.state === 'suspended') void ctx.resume();
       const src = ctx.createMediaStreamSource(stream);
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 1024;
       src.connect(analyser);
       const data = new Float32Array(analyser.fftSize);
       let raf = 0;
+      const from = performance.now() + 500; // let the music fade first
       let loud = 0;
       let last = 0;
       const tick = (t: number) => {
@@ -77,7 +99,7 @@ export function BirthdayCake() {
         for (let k = 0; k < data.length; k++) sum += data[k] * data[k];
         const rms = Math.sqrt(sum / data.length);
         // a blow is a loud, sustained rush of air
-        loud = rms > 0.09 ? loud + 1 : Math.max(0, loud - 2);
+        loud = t > from && rms > 0.09 ? loud + 1 : Math.max(0, loud - 2);
         if (loud > 5 && t - last > 220) {
           last = t;
           blowNext();
@@ -85,16 +107,26 @@ export function BirthdayCake() {
         raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
+      // if she scrolls on, stop listening and bring the music back
+      const left = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) micStop.current?.();
+      });
+      left.observe(sceneRef.current!);
       micStop.current = () => {
         cancelAnimationFrame(raf);
+        left.disconnect();
         stream.getTracks().forEach((tr) => tr.stop());
         void ctx.close();
+        hushForMic(false);
         micStop.current = null;
         setMic('off');
       };
       setMic('listening');
     } catch {
+      hushForMic(false);
       setMic('denied');
+    } finally {
+      opening.current = false;
     }
   };
 
@@ -108,7 +140,7 @@ export function BirthdayCake() {
           <p>{cake.intro}</p>
         </header>
 
-        <div className="cake__scene">
+        <div ref={sceneRef} className="cake__scene">
           <Confetti fire={fire} />
           <div className={`cake__friend cake__friend--him ${allOut ? 'is-cheering' : ''}`} aria-hidden="true">
             <Character who="coco" />
@@ -116,7 +148,7 @@ export function BirthdayCake() {
 
           <div className="cake__stand">
             <div className="cake__glow" aria-hidden="true" />
-            <div className="cake__candles">
+            <div className={`cake__candles ${allOut ? '' : 'is-live'}`} onClick={blowNearest}>
               {lit.map((on, i) => (
                 <button
                   key={i}

@@ -32,6 +32,8 @@ export const characters = {
   her: { name: 'Mannat' },
   /** Click Shubh this many times to reveal the hidden note. */
   secretClicks: 5,
+  /** Shubh whispers this once they have met, until she finds the note. Leave "" to keep it a true secret. */
+  secretHint: 'Psst. Tap me five times.',
   secretMessage:
     'Psst. You found the secret. Shubh wants you to know he checks his phone for your messages far more often than he admits.',
 };
@@ -45,7 +47,7 @@ export const opening = {
     "I couldn't be there to celebrate with you this time, so I made you a little world instead.",
   button: 'Open your little surprise',
   /** Shown above the button: the music starts when she taps it. */
-  soundHint: "Turn your volume up first. There's a little song waiting for you.",
+  soundHint: "Turn your volume up first, and switch off silent mode. There's a little song waiting for you.",
 };
 
 export const hero = {
@@ -303,6 +305,10 @@ export const finale = {
   untilMessage: 'Until I can hold you again, this little world will always be here for you.',
   birthday: 'Happy Birthday, my favourite person.',
   hugButton: 'One more hug?',
+  /** Opens WhatsApp with this message ready; she picks your chat and sends it. Leave the button "" to remove it. */
+  hugBackButton: 'Send Shubh a hug back',
+  hugBackMessage:
+    "I just reached the end of my little world. Sending you the biggest hug back, and I'm not letting go. ❤️",
   signature: 'Made with an unreasonable amount of love, just for you Mannat.',
 };
 

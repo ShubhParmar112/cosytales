@@ -45,8 +45,20 @@ export function Nav({ visible }: { visible: boolean }) {
       setTone(toneNow());
     };
     on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
+    // measuring every section is costly, so look a few times a second, not on every scroll event
+    let timer = 0;
+    const later = () => {
+      if (timer) return;
+      timer = window.setTimeout(() => {
+        timer = 0;
+        on();
+      }, 120);
+    };
+    window.addEventListener('scroll', later, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', later);
+      window.clearTimeout(timer);
+    };
   }, []);
 
   // the phone's own status bar follows along

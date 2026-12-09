@@ -4,8 +4,9 @@
   inset: 0;
   z-index: 100;
   display: grid;
-  place-items: center;
-  overflow: hidden;
+  justify-items: center;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
   background: linear-gradient(180deg, var(--blush) 0%, var(--cream) 58%, var(--cream) 100%);
   clip-path: circle(150% at 50% 42%);
   transition: clip-path 900ms var(--ease), opacity 900ms var(--ease);
@@ -16,8 +17,9 @@
 }
 
 .opening__sky {
-  position: absolute;
+  position: fixed;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -156,6 +158,7 @@
   justify-items: center;
   gap: var(--s-5);
   width: min(780px, 100%);
+  margin-block: auto;
   padding: var(--s-6) var(--gutter);
   text-align: center;
 }
@@ -224,4 +227,37 @@
 .opening.is-opening .opening__btn,
 .opening.is-leaving .opening__btn {
   opacity: 0.7;
+}
+
+/* short screens: everything tightens so the button is there without scrolling */
+@media (max-height: 680px) {
+  .opening__inner {
+    gap: var(--s-3);
+    padding-block: var(--s-4);
+  }
+  .opening__envelope {
+    width: min(200px, 46vw);
+  }
+  .opening__title {
+    font-size: clamp(2rem, 7vw, 3.2rem);
+  }
+}
+
+/* a phone held sideways: envelope on the left, words on the right */
+@media (max-height: 520px) and (min-width: 560px) {
+  .opening__inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    column-gap: var(--s-8);
+    text-align: left;
+  }
+  .opening__envelope {
+    grid-row: 1 / span 4;
+    align-self: center;
+    width: min(230px, 30vw);
+    margin: 0;
+  }
+  .opening__title {
+    font-size: clamp(1.9rem, 4.6vw, 2.6rem);
+  }
 }

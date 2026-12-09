@@ -252,6 +252,23 @@ a {
   }
 }
 
+/* sections off screen hold still; only endless loops are listed, so one-off entrances never replay */
+main > section[data-away] :is(
+  .char__body-wrap,
+  .char__eyes-open,
+  .char__lean,
+  .hero__traveller,
+  .hero__cloud,
+  .bunting__flag,
+  .clothesline__item,
+  .gift__box,
+  .candle__flame,
+  .finale__star,
+  .finale__heart
+) {
+  animation: none !important;
+}
+
 html.is-locked,
 html.is-locked body {
   overflow: hidden;

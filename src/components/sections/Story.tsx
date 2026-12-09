@@ -50,6 +50,10 @@ export function Story() {
     if (!ol) return;
     const items = Array.from(ol.children);
     let drawn = 0;
+    const stop = () => {
+      window.removeEventListener('scroll', draw);
+      window.removeEventListener('resize', draw);
+    };
     const draw = () => {
       const r = ol.getBoundingClientRect();
       const vh = window.innerHeight;
@@ -60,14 +64,12 @@ export function Story() {
       drawn = p;
       ol.style.setProperty('--draw', p.toFixed(3));
       items.forEach((li, i) => li.classList.toggle('is-past', p >= i / (items.length - 1) - 0.01));
+      if (p === 1) stop();
     };
-    draw();
     window.addEventListener('scroll', draw, { passive: true });
     window.addEventListener('resize', draw);
-    return () => {
-      window.removeEventListener('scroll', draw);
-      window.removeEventListener('resize', draw);
-    };
+    draw();
+    return stop;
   }, []);
 
   const markers = useMemo<Marker[]>(() => {

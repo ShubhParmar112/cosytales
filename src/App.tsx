@@ -13,10 +13,12 @@ import { Finale } from './components/sections/Finale';
 import { CharacterStage } from './components/characters/CharacterStage';
 import { TapHearts } from './components/animations/TapHearts';
 import { useReveal } from './hooks/useReveal';
+import { useRest } from './hooks/useRest';
 
 export function App() {
   const [opened, setOpened] = useState(false);
   useReveal(opened);
+  useRest(opened);
 
   const onOpened = useCallback(() => {
     setOpened(true);

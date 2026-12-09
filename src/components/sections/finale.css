@@ -25,11 +25,12 @@
   position: absolute;
   border-radius: 50%;
   background: var(--gold-soft);
-  opacity: 0.8;
+  opacity: 0.6;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .finale__star {
+  /* a third of the stars twinkle; moving all of them is heavy on a phone */
+  .finale__star:nth-of-type(3n) {
     animation: speck-twinkle 4.4s ease-in-out infinite;
   }
 }
@@ -113,10 +114,23 @@
   }
 }
 
+.finale__hugs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+
+.finale__back {
+  min-height: 52px;
+  padding-inline: var(--s-6);
+  text-decoration: none;
+}
+
 .finale__btn {
   --btn-bg: var(--paper);
   --btn-fg: var(--rose-ink-deep);
-  margin-top: var(--s-2);
   min-height: 52px;
   padding-inline: var(--s-6);
 }
@@ -133,6 +147,7 @@
 
 .finale__meet {
   max-width: 30ch;
+  text-wrap: balance;
   min-height: 2.5em;
   margin: var(--s-4) 0 0;
   text-align: center;

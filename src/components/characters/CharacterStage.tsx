@@ -82,8 +82,26 @@ export function CharacterStage({ active }: { active: boolean }) {
   const [clicks, setClicks] = useState(0);
   const [bubble, setBubble] = useState(false);
   const [hop, setHop] = useState(false);
+  const [found, setFound] = useState(false);
+  const [hint, setHint] = useState(false);
 
   useEffect(() => subscribeStage((s) => setMode(s.mode)), []);
+
+  // a moment after they meet, Shubh whispers that there is a note to find
+  useEffect(() => {
+    if (found || !characters.secretHint) return;
+    let id = 0;
+    const off = subscribeStage((s) => {
+      window.clearTimeout(id);
+      if (s.met) id = window.setTimeout(() => setHint(true), 4200);
+      else setHint(false);
+    });
+    return () => {
+      off();
+      window.clearTimeout(id);
+      setHint(false);
+    };
+  }, [found]);
 
   useEffect(() => {
     if (!active) return;
@@ -108,18 +126,36 @@ export function CharacterStage({ active }: { active: boolean }) {
     });
     // content grows (images load, letter opens): keep ScrollTrigger's end in sync
     let refreshTimer = 0;
+    // sizes are measured only when something changes size, never inside the frame loop
+    let vw = 0, vh = 0, S = 0, H = 0, W = 0, max = 0;
+    const measure = () => {
+      vw = stage.clientWidth;
+      vh = window.innerHeight;
+      S = stage.clientHeight;
+      H = coco.offsetHeight;
+      W = coco.offsetWidth;
+      max = document.documentElement.scrollHeight - vh;
+    };
+    measure();
+    window.addEventListener('resize', measure);
     const ro = new ResizeObserver(() => {
+      measure();
       window.clearTimeout(refreshTimer);
       refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
     });
     ro.observe(document.body);
+    ro.observe(stage);
 
-    const progressNow = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      return max > 0 ? clamp(window.scrollY / max) : 0;
+    const progressNow = () => (max > 0 ? clamp(window.scrollY / max) : 0);
+    const atBottom = () => max - window.scrollY < 8;
+
+    // write to the page only when a value really changed
+    const last = new Map<string, string>();
+    const changed = (key: string, v: string) => {
+      if (last.get(key) === v) return false;
+      last.set(key, v);
+      return true;
     };
-    const atBottom = () =>
-      document.documentElement.scrollHeight - window.innerHeight - window.scrollY < 8;
 
     let shown = progressNow();
     let tension = 0;
@@ -140,9 +176,9 @@ export function CharacterStage({ active }: { active: boolean }) {
     let clearSince = 0;
     let lastLook = 0;
 
-    const look = (now: number, cocoX: number, daisyX: number, W: number, S: number) => {
-      const vh = window.innerHeight;
-      const friend = main.querySelector('.cake__friend')?.getBoundingClientRect();
+    const friendEl = main.querySelector('.cake__friend');
+    const look = (now: number, cocoX: number, daisyX: number) => {
+      const friend = friendEl?.getBoundingClientRect();
       wantsAway = !met && !!friend && friend.top < vh - 24 && friend.bottom > 60;
       const blocked =
         !met && !wantsAway && hits(contentInStrip(main, vh - S - 8, vh), cocoX - 8, daisyX + W + 8, vh - S - 4, vh);
@@ -167,10 +203,6 @@ export function CharacterStage({ active }: { active: boolean }) {
       const moving = Math.abs(shown - prev) > 0.00025 || Math.abs(velocity) > 40;
       velocity *= 0.9;
 
-      const vw = stage.clientWidth;
-      const S = stage.clientHeight;
-      const H = coco.offsetHeight;
-      const W = coco.offsetWidth;
       const margin = Math.max(10, vw * 0.035);
       const ground = S - 4;
 
@@ -197,17 +229,19 @@ export function CharacterStage({ active }: { active: boolean }) {
       const daisyX = cocoX + gap;
 
       const handY = ground - H + H * (86 / 120);
-      if (now - lastLook > 110) {
+      if (now - lastLook > 140) {
         lastLook = now;
-        look(now, cocoX, daisyX, W, S);
+        look(now, cocoX, daisyX);
       }
       away += ((wantsAway ? 1 : 0) - away) * (reduced ? 1 : 0.14);
       const awayY = away * H * 1.45;
 
       // Coco gets more excited the closer she gets
       const eager = !met && p1 > 0.55 && p1 < 1;
-      coco.style.transform = `translate3d(${cocoX.toFixed(1)}px, ${awayY.toFixed(1)}px, 0)`;
-      daisy.style.transform = `translate3d(${daisyX.toFixed(1)}px, ${awayY.toFixed(1)}px, 0)`;
+      const cocoT = `translate3d(${cocoX.toFixed(1)}px, ${awayY.toFixed(1)}px, 0)`;
+      const daisyT = `translate3d(${daisyX.toFixed(1)}px, ${awayY.toFixed(1)}px, 0)`;
+      if (changed('coco', cocoT)) coco.style.transform = cocoT;
+      if (changed('daisy', daisyT)) daisy.style.transform = daisyT;
 
       const walking = moving && !met;
       if (walking !== walkingClass) {
@@ -234,31 +268,36 @@ export function CharacterStage({ active }: { active: boolean }) {
       const c2x = x2 - dist * 0.28;
       const drop = sag * 1.33;
       const d = `M${x1.toFixed(1)} ${y1.toFixed(1)}C${c1x.toFixed(1)} ${(y1 + drop).toFixed(1)} ${c2x.toFixed(1)} ${(y2 + drop).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
-      rope.setAttribute('d', d);
-      twist.setAttribute('d', d);
-      ropeGroup.style.opacity = (clamp(1 - meetT * 2.2) * (dist > 2 ? 1 : 0)).toFixed(2);
+      if (changed('rope', d)) {
+        rope.setAttribute('d', d);
+        twist.setAttribute('d', d);
+      }
+      const ropeO = (clamp(1 - meetT * 2.2) * (dist > 2 ? 1 : 0)).toFixed(2);
+      if (changed('ropeO', ropeO)) ropeGroup.style.opacity = ropeO;
 
       // reeled-in rope piles up as a coil by Coco's feet
       const k = H / 136;
       const coilR = (3 + shown * 15) * k;
-      coil.setAttribute(
-        'transform',
-        `translate(${(cocoX + W * 0.86).toFixed(1)} ${(ground - 3 * k + awayY).toFixed(1)})`,
-      );
-      coil.style.opacity = String(clamp(1 - meetT * 2.2));
+      const coilT = `translate(${(cocoX + W * 0.86).toFixed(1)} ${(ground - 3 * k + awayY).toFixed(1)})`;
+      if (changed('coil', coilT)) coil.setAttribute('transform', coilT);
+      const coilO = clamp(1 - meetT * 2.2).toFixed(2);
+      if (changed('coilO', coilO)) coil.style.opacity = coilO;
       const rings = coil.children;
-      for (let i = 0; i < rings.length; i++) {
+      const newCoil = changed('rings', `${coilR.toFixed(1)} ${k.toFixed(3)}`);
+      for (let i = 0; newCoil && i < rings.length; i++) {
         const r = coilR * (1 - i * 0.28);
         rings[i].setAttribute('rx', Math.max(0.5, r).toFixed(1));
         rings[i].setAttribute('ry', Math.max(0.3, r * 0.34).toFixed(1));
         rings[i].setAttribute('cy', (-i * 2.6 * k).toFixed(1));
       }
 
-      meet.style.transform = `translate3d(${(cocoX + (gap + W) / 2).toFixed(1)}px, 0, 0)`;
-      meet.style.opacity = (1 - away).toFixed(2);
+      const meetX = `translate3d(${(cocoX + (gap + W) / 2).toFixed(1)}px, 0, 0)`;
+      if (changed('meet', meetX)) meet.style.transform = meetX;
+      const meetO = (1 - away).toFixed(2);
+      if (changed('meetO', meetO)) meet.style.opacity = meetO;
       // the closer they are, the warmer the light around them
       const near = Math.max(clamp((p1 - 0.7) / 0.3) * 0.45, p2 * 0.75, meetT);
-      if (Math.abs(near - nearShown) > 0.01 || (near === 0) !== (nearShown === 0)) {
+      if (Math.abs(near - nearShown) > 0.02 || (near === 0) !== (nearShown === 0)) {
         nearShown = near;
         meet.style.setProperty('--near', near.toFixed(2));
         setClass(meet, 'is-near', near > 0.02);
@@ -298,6 +337,7 @@ export function CharacterStage({ active }: { active: boolean }) {
       window.clearTimeout(hugTimer);
       window.clearTimeout(kissTimer);
       window.clearTimeout(refreshTimer);
+      window.removeEventListener('resize', measure);
       ro.disconnect();
       trigger.kill();
       setMet(false);
@@ -312,6 +352,7 @@ export function CharacterStage({ active }: { active: boolean }) {
     window.setTimeout(() => setHop(false), 650);
     if (n >= characters.secretClicks) {
       setBubble(true);
+      setFound(true);
       setClicks(0);
     }
   };
@@ -382,6 +423,11 @@ export function CharacterStage({ active }: { active: boolean }) {
           onClick={onCoco}
           aria-label={`Say hi to ${characters.him.name}`}
         />
+        {hint && !bubble && (
+          <p className="stage__bubble stage__bubble--hint hand" role="status">
+            {characters.secretHint}
+          </p>
+        )}
         {bubble && (
           <div className="stage__bubble hand" role="status">
             {characters.secretMessage}

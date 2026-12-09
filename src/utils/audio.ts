@@ -21,6 +21,12 @@ let step = 0;
 let fileEl: HTMLAudioElement | null = null;
 const listeners = new Set<Listener>();
 
+// iPhones mute web audio in silent mode unless the page says it is playing music (iOS 17+)
+function session(type: 'playback' | 'play-and-record') {
+  const s = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
+  if (s) s.type = type;
+}
+
 function ensure() {
   if (ctx) return ctx;
   const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -120,6 +126,7 @@ export function isMusicOn() {
 
 export async function setMusic(on: boolean) {
   musicOn = on;
+  if (on) session('playback');
   if (sound.musicSrc) {
     if (!fileEl) {
       fileEl = new Audio(asset(sound.musicSrc));
@@ -149,6 +156,21 @@ export async function setMusic(on: boolean) {
     }, 700);
   }
   emit();
+}
+
+/**
+ * While the microphone is open the music drops to silence, so the speaker can't
+ * blow the candles out for her. It comes back by itself afterwards.
+ */
+export function hushForMic(on: boolean) {
+  session(on ? 'play-and-record' : 'playback');
+  if (fileEl) fileEl.muted = on;
+  if (!ctx || !master) return;
+  const now = ctx.currentTime;
+  master.gain.cancelScheduledValues(now);
+  master.gain.setValueAtTime(master.gain.value, now);
+  master.gain.linearRampToValueAtTime(on ? 0 : 0.9, now + (on ? 0.25 : 1.2));
+  if (!on && musicOn && ctx.state !== 'running') void ctx.resume();
 }
 
 // phones can suspend audio while the page is hidden; carry on when she comes back

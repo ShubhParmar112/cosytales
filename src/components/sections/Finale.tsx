@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Send } from 'lucide-react';
 import { finale } from '../../config/personalization';
 import { HEART_PATH } from '../animations/HeartBurst';
 import { HugOverlay } from './HugOverlay';
@@ -49,9 +50,23 @@ export function Finale() {
             <path d={HEART_PATH} />
           </svg>
         </h2>
-        <button type="button" className="btn finale__btn" onClick={() => setHug(true)}>
-          {finale.hugButton}
-        </button>
+        <div className="finale__hugs">
+          <button type="button" className="btn finale__btn" onClick={() => setHug(true)}>
+            {finale.hugButton}
+          </button>
+          {finale.hugBackButton && (
+            // no number in the link: the site is public, so she picks the chat herself
+            <a
+              className="btn btn--ghost finale__back"
+              href={`https://wa.me/?text=${encodeURIComponent(finale.hugBackMessage)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Send aria-hidden="true" />
+              {finale.hugBackButton}
+            </a>
+          )}
+        </div>
         <p className="finale__meet hand" aria-live="polite">
           {met ? finale.meetMessage : ''}
         </p>
