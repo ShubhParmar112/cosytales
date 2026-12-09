@@ -15,6 +15,10 @@ const STARS = Array.from({ length: 46 }, () => ({
   d: -rnd() * 6,
 }));
 
+// the full link, not wa.me: that one turns the heart into a "?" on the way
+const number = finale.hugBackNumber.replace(/\D/g, '');
+const HUG_BACK = `https://api.whatsapp.com/send?${number ? `phone=${number}&` : ''}text=${encodeURIComponent(finale.hugBackMessage)}`;
+
 export function Finale() {
   const [met, setMet] = useState(false);
   const [hug, setHug] = useState(false);
@@ -55,10 +59,9 @@ export function Finale() {
             {finale.hugButton}
           </button>
           {finale.hugBackButton && (
-            // no number in the link: the site is public, so she picks the chat herself
             <a
               className="btn btn--ghost finale__back"
-              href={`https://wa.me/?text=${encodeURIComponent(finale.hugBackMessage)}`}
+              href={HUG_BACK}
               target="_blank"
               rel="noopener noreferrer"
             >

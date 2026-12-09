@@ -308,10 +308,15 @@ export const finale = {
   untilMessage: 'Until I can hold you again, this little world will always be here for you.',
   birthday: 'Happy Birthday, my favourite person.',
   hugButton: 'One more hug?',
-  /** Opens WhatsApp with this message ready; she picks your chat and sends it. Leave the button "" to remove it. */
+  /** Opens your WhatsApp chat with this message ready; she taps send. Leave the button "" to remove it. */
   hugBackButton: 'Send Shubh a hug back',
   hugBackMessage:
-    "I just reached the end of my little world. Sending you the biggest hug back, and I'm not letting go. ❤️",
+    "Heyyy Babyyyy, I just reached the end of our little world. Sending you the biggest hug back, and I'm not letting go❤️",
+  /**
+   * Your WhatsApp number with country code. It is published with the site, so anyone with the link can find it.
+   * Leave "" to keep it private; she then picks your chat herself.
+   */
+  hugBackNumber: '+91 90829 75780',
   signature: 'Made with an unreasonable amount of love, just for you Mannat.',
 };
 

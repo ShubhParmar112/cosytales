@@ -16,7 +16,7 @@ Inside:
 - **Finale:** an evening sky, the meeting, and a full-screen *One more hug?*
 - **Sound:** an original music-box tune generated in the browser. It starts when she taps "Open your little surprise" (the opening screen reminds her to turn her volume up) and loops for as long as the page is open. There is no off button.
 - **Secret:** click Coco five times. Once they have met, he whispers a hint (`characters.secretHint`).
-- **A hug back:** a button at the end opens WhatsApp with a message ready (`finale.hugBackMessage`). There is no phone number in the site; she picks the chat herself.
+- **A hug back:** a button at the end opens WhatsApp with a message ready (`finale.hugBackMessage`). It goes to `finale.hugBackNumber`, which is published with the site; leave it empty to keep the number private.
 
 Everything runs in the browser. There is no server, database, API key or login, so it works on GitHub Pages.
 
