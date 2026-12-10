@@ -120,6 +120,16 @@
 .cake__heart {
   fill: var(--paper);
 }
+.cake__date {
+  fill: var(--paper);
+  stroke: var(--rose-ink);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: var(--font-hand);
+  font-size: 38px;
+  font-weight: 600;
+}
 .cake__sprinkle--0 {
   fill: var(--gold);
 }

@@ -20,8 +20,8 @@ export const people = {
   herName: 'Mannat',
   /** Your name, used to sign the letter. Leave "" to sign it with his character name. */
   myName: 'Shubh',
-  /** Her birthday as MM-DD (e.g. "03-14"). Leave "" if you prefer not to show it. */
-  herBirthday: '',
+  /** Her birthday as MM-DD (e.g. "03-14"), written in icing on the cake. Leave "" if you prefer not to show it. */
+  herBirthday: '12-11',
   /** What she calls you / what you call her, shown on the gift tag. */
   giftTagFrom: 'From me, with all of it',
 };

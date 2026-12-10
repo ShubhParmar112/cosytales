@@ -9,6 +9,14 @@ import './cake.css';
 
 type MicState = 'off' | 'listening' | 'denied';
 
+/** "12-11" becomes "11 December". */
+function birthdayText() {
+  const [m, d] = people.herBirthday.split('-').map(Number);
+  if (!m || !d) return '';
+  return new Date(2024, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+}
+const DATE = birthdayText();
+
 /** A two-tier birthday cake. She blows the candles out by tapping them or by blowing into the mic. */
 export function BirthdayCake() {
   const total = Math.max(1, cake.candles);
@@ -174,26 +182,31 @@ export function BirthdayCake() {
                 </button>
               ))}
             </div>
-            <svg className="cake__body" viewBox="0 0 320 210" aria-hidden="true">
+            <svg className="cake__body" viewBox="0 0 320 210" role="img" aria-label={DATE ? `A birthday cake with ${DATE} written in icing` : 'A birthday cake'}>
               <ellipse className="cake__plate" cx="160" cy="196" rx="150" ry="13" />
               {/* bottom tier */}
               <rect className="cake__tier" x="30" y="96" width="260" height="98" rx="14" />
               <path className="cake__icing" d="M30 110C30 100 36 96 44 96H276C284 96 290 100 290 110V114C282 114 282 132 272 132S262 112 252 114 242 128 232 128 222 114 212 114 202 136 192 136 182 114 172 114 162 126 152 126 142 114 132 114 122 134 112 134 102 114 92 114 82 128 72 128 62 114 52 114 42 130 36 124 30 114 30 114Z" />
-              <path className="cake__ribbon" d="M30 160H290" />
+              <path className="cake__ribbon" d={DATE ? 'M36 185H286' : 'M30 160H290'} />
               {/* top tier */}
               <rect className="cake__tier cake__tier--top" x="74" y="30" width="172" height="70" rx="12" />
               <path className="cake__icing" d="M74 42C74 34 80 30 88 30H232C240 30 246 34 246 42V46C238 46 238 62 228 62S218 46 208 46 198 58 188 58 178 46 168 46 158 64 148 64 138 46 128 46 118 58 108 58 98 46 88 46 80 60 74 50Z" />
               {/* sprinkles */}
               {[
-                [56, 146, 20], [96, 172, -30], [140, 150, 60], [186, 178, 10], [232, 150, -50], [262, 176, 35],
+                [42, 142, 20], [40, 172, -30], [114, 139, 60], [196, 141, 10], [268, 144, -50], [270, 173, 35],
                 [104, 80, -20], [150, 86, 40], [196, 78, -60], [224, 88, 15],
               ].map(([x, y, r], i) => (
                 <rect key={i} className={`cake__sprinkle cake__sprinkle--${i % 3}`} x={x} y={y} width="9" height="3.2" rx="1.6" transform={`rotate(${r} ${x + 4.5} ${y + 1.6})`} />
               ))}
               {/* tiny hearts piped on the bottom tier */}
-              {[80, 160, 240].map((x) => (
+              {(DATE ? [60, 260] : [80, 160, 240]).map((x) => (
                 <path key={x} className="cake__heart" transform={`translate(${x - 9} 152) scale(0.75)`} d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 2.8 4.5 6.6 4.5c2.2 0 3.6 1.2 4.4 2.6.8-1.4 2.2-2.6 4.4-2.6 3.8 0 5.7 4 4.2 7.3C19.5 16.4 12 21 12 21z" />
               ))}
+              {DATE && (
+                <text className="cake__date" x="160" y="173" textAnchor="middle">
+                  {DATE}
+                </text>
+              )}
             </svg>
             <div className="cake__hearts" aria-hidden="true">
               {allOut && <HeartBurst key={fire} count={16} spread={260} seed={11} />}
